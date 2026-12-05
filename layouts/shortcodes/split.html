@@ -1,0 +1,14 @@
+{{- /* split — картинка слота и текст в две колонки (ровно выровнены по верху).
+     Параметры: slot, side (left|right), alt */ -}}
+{{- $slot := .Get "slot" -}}
+{{- if not $slot }}{{ errorf "split: не задан slot" }}{{ end -}}
+{{- $side := .Get "side" | default "left" -}}
+{{- $alt := .Get "alt" | default "" -}}
+<div class="split split--{{ $side }}">
+<div class="split__art">{{ partial "art.html" (dict "slot" $slot "alt" $alt) }}</div>
+<div class="split__text">
+
+{{ .Inner }}
+
+</div>
+</div>

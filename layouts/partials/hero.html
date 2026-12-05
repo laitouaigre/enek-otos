@@ -1,0 +1,10 @@
+<header class="hero">
+  <div class="hero__text">
+    {{- with .Params.kicker }}<p class="hero__kicker">{{ . }}</p>{{ end -}}
+    <h1 class="hero__name">{{ .Params.name | default .Title }}</h1>
+    {{- with .Params.subtitle }}<p class="hero__subtitle">{{ . }}</p>{{ end -}}
+  </div>
+  <div class="hero__art">
+    {{- partial "art.html" (dict "slot" "hero" "alt" (.Params.heroAlt | default .Params.name) "loading" "eager" "sizes" "min(420px, 46vw)") -}}
+  </div>
+</header>

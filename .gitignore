@@ -1,0 +1,9 @@
+# Сборка Hugo
+public/
+resources/_gen/
+.hugo_build.lock
+
+# ОС / редакторы
+.DS_Store
+Thumbs.db
+*.swp

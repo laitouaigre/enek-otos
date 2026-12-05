@@ -1,0 +1,739 @@
+/* ==========================================================================
+   Энек Отос — три оформления: Свиток (scroll), Тушь (ink), Море (sea).
+   Плюс светлая/тёмная тема. Переключается через html[data-style][data-theme].
+   ========================================================================== */
+
+/* --- Сброс ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img { max-width: 100%; }
+
+/* --- Общие шрифты --------------------------------------------------------- */
+:root {
+  --font-display: 'Cormorant Garamond', 'PT Serif', Georgia, serif;
+  --font-accent: 'Forum', 'Cormorant Garamond', 'PT Serif', serif;
+  --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --grain: .45;
+  --radius: 4px;
+}
+
+/* ==========================================================================
+   1. СВИТОК / ПЕРГАМЕНТ
+   ========================================================================== */
+html[data-style='scroll'] {
+  --page: #efe3c8;
+  --bg:
+    radial-gradient(130% 90% at 50% -20%, rgba(210,178,120,.35), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, rgba(180,140,80,.18), transparent 70%),
+    linear-gradient(180deg, #f2e7cf, #e7d7b6);
+  --text: #2b2114;
+  --text-soft: #4c3e29;
+  --muted: #7c6a4a;
+  --accent: #9a6a2c;
+  --accent-2: #b98e42;
+  --line: rgba(154,106,44,.42);
+  --panel: rgba(255,251,240,.55);
+  --panel-border: rgba(154,106,44,.3);
+  --ink-shadow: rgba(60,44,18,.28);
+  --grain: .5;
+}
+html[data-style='scroll'][data-theme='dark'] {
+  --page: #14161c;
+  --bg:
+    radial-gradient(120% 80% at 50% -10%, rgba(201,164,90,.14), transparent 60%),
+    linear-gradient(180deg, #171a21, #0f1116);
+  --text: #e9e2d2;
+  --text-soft: #c8bfad;
+  --muted: #8d8778;
+  --accent: #c9a45a;
+  --accent-2: #e0c27c;
+  --line: rgba(201,164,90,.34);
+  --panel: rgba(38,42,52,.5);
+  --panel-border: rgba(201,164,90,.26);
+  --ink-shadow: rgba(0,0,0,.6);
+  --grain: .3;
+}
+
+/* ==========================================================================
+   2. ТУШЬ / МАНГА
+   ========================================================================== */
+html[data-style='ink'] {
+  --font-display: 'Oswald', 'PT Sans', sans-serif;
+  --font-accent: 'Oswald', 'PT Sans', sans-serif;
+  --page: #f4f4f1;
+  --bg:
+    radial-gradient(120% 80% at 50% -20%, rgba(0,0,0,.05), transparent 55%),
+    linear-gradient(180deg, #f6f6f4, #eaeae6);
+  --text: #141414;
+  --text-soft: #333;
+  --muted: #6c6c6c;
+  --accent: #111;
+  --accent-2: #111;
+  --line: rgba(0,0,0,.5);
+  --panel: rgba(255,255,255,.6);
+  --panel-border: rgba(0,0,0,.5);
+  --ink-shadow: rgba(0,0,0,.2);
+  --grain: .4;
+}
+html[data-style='ink'][data-theme='dark'] {
+  --page: #0f0f10;
+  --bg:
+    radial-gradient(120% 80% at 50% -20%, rgba(255,255,255,.05), transparent 55%),
+    linear-gradient(180deg, #131314, #0b0b0c);
+  --text: #f1f1f1;
+  --text-soft: #cfcfcf;
+  --muted: #8f8f8f;
+  --accent: #fff;
+  --accent-2: #fff;
+  --line: rgba(255,255,255,.45);
+  --panel: rgba(255,255,255,.06);
+  --panel-border: rgba(255,255,255,.4);
+  --ink-shadow: rgba(0,0,0,.7);
+  --grain: .3;
+}
+
+/* ==========================================================================
+   3. МОРЕ
+   ========================================================================== */
+html[data-style='sea'] {
+  --page: #d9e8ee;
+  --bg:
+    radial-gradient(120% 80% at 50% -10%, rgba(120,180,200,.4), transparent 60%),
+    linear-gradient(180deg, #e3eff3, #c6dde6);
+  --text: #0d2431;
+  --text-soft: #1d3d4e;
+  --muted: #4d6f7e;
+  --accent: #166b86;
+  --accent-2: #2f93ad;
+  --line: rgba(22,107,134,.4);
+  --panel: rgba(255,255,255,.5);
+  --panel-border: rgba(22,107,134,.3);
+  --ink-shadow: rgba(10,40,55,.28);
+  --grain: .35;
+}
+html[data-style='sea'][data-theme='dark'] {
+  --page: #0b1c27;
+  --bg:
+    radial-gradient(120% 80% at 50% -10%, rgba(95,176,201,.18), transparent 60%),
+    linear-gradient(180deg, #0e2330, #071019);
+  --text: #d9e9f1;
+  --text-soft: #aec8d5;
+  --muted: #7b98a6;
+  --accent: #6fc0d8;
+  --accent-2: #a9e0ee;
+  --line: rgba(111,192,216,.35);
+  --panel: rgba(20,50,66,.5);
+  --panel-border: rgba(111,192,216,.28);
+  --ink-shadow: rgba(0,0,0,.6);
+  --grain: .3;
+}
+
+/* ==========================================================================
+   4. АБСТРАКТ
+   ========================================================================== */
+html[data-style='abstract'] {
+  --page: #e7f0ea;
+  --bg:
+    radial-gradient(90% 70% at 15% 0%, rgba(14,155,132,.3), transparent 55%),
+    radial-gradient(80% 70% at 100% 15%, rgba(224,138,30,.28), transparent 55%),
+    linear-gradient(180deg, #eef4ef, #d9e7e0);
+  --text: #0e211d;
+  --text-soft: #24443d;
+  --muted: #5c7d74;
+  --accent: #0e9b84;
+  --accent-2: #d98513;
+  --line: rgba(14,155,132,.35);
+  --panel: rgba(255,255,255,.5);
+  --panel-border: rgba(14,155,132,.25);
+  --ink-shadow: rgba(10,60,50,.3);
+  --grain: .4;
+}
+html[data-style='abstract'][data-theme='dark'] {
+  --page: #07161a;
+  --bg:
+    radial-gradient(90% 70% at 15% 0%, rgba(14,155,132,.28), transparent 55%),
+    radial-gradient(80% 70% at 100% 15%, rgba(224,138,30,.2), transparent 55%),
+    linear-gradient(180deg, #0a1c20, #051014);
+  --text: #e2f2ed;
+  --text-soft: #bcd8d1;
+  --muted: #7fa79e;
+  --accent: #3fd0b0;
+  --accent-2: #ffb347;
+  --line: rgba(63,208,176,.35);
+  --panel: rgba(16,40,42,.5);
+  --panel-border: rgba(63,208,176,.25);
+  --ink-shadow: rgba(0,0,0,.6);
+  --grain: .3;
+}
+
+/* ==========================================================================
+   5. ЗАМОРЬЕ (палитра zamorie.com)
+   ========================================================================== */
+html[data-style='zamorie'] {
+  --font-display: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-accent: var(--font-display);
+  --page: #ffffff;
+  --bg: #ffffff;
+  --text: #111111;
+  --text-soft: #333333;
+  --muted: #808080;
+  --accent: #245a6d;
+  --accent-2: #1d5d74;
+  --line: rgba(36,90,109,.22);
+  --panel: #f7f7f7;
+  --panel-border: #e6e6e6;
+  --ink-shadow: rgba(0,0,0,.14);
+  --grain: 0;
+}
+html[data-style='zamorie'][data-theme='dark'] {
+  --page: #1a1a1a;
+  --bg: #1a1a1a;
+  --text: #dddddd;
+  --text-soft: #bdbdbd;
+  --muted: #808080;
+  --accent: #5096a9;
+  --accent-2: #7bc0d2;
+  --line: rgba(80,150,169,.3);
+  --panel: #212121;
+  --panel-border: #2e2e2e;
+  --ink-shadow: rgba(0,0,0,.5);
+  --grain: 0;
+}
+
+/* --- Основа --------------------------------------------------------------- */
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, .5vw + .93rem, 1.07rem);
+  line-height: 1.72;
+  color: var(--text);
+  background-color: var(--page);
+  background-image: var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--grain);
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: clamp(1.6rem, 4vw, 3rem) clamp(1.1rem, 4vw, 2.6rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+/* --- СВИТОК: лист пергамента на столе, валики сверху и снизу --------------- */
+html[data-style='scroll'] body {
+  background-color: #241d15;
+  background-image: radial-gradient(130% 90% at 50% 0%, #35291c, #19130d 72%);
+  overflow-x: hidden;
+}
+html[data-style='scroll'][data-theme='dark'] body {
+  background-color: #090806;
+  background-image: radial-gradient(130% 90% at 50% 0%, #161210, #070605 72%);
+}
+html[data-style='scroll'] .page {
+  max-width: 762px;
+  margin: 30px auto;
+  padding: clamp(1.9rem, 4vw, 3rem) clamp(1.2rem, 4vw, 2.6rem) clamp(2.6rem, 6vw, 3.8rem);
+  background-color: #f1e6cd;
+  background-image:
+    linear-gradient(90deg, rgba(120,90,40,.20), transparent 7%, transparent 93%, rgba(120,90,40,.20)),
+    radial-gradient(120% 90% at 50% -20%, rgba(210,178,120,.35), transparent 60%),
+    linear-gradient(180deg, #f2e7cf, #e6d5b2);
+  border-radius: 2px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), inset 0 0 70px rgba(120,90,40,.14);
+}
+html[data-style='scroll'][data-theme='dark'] .page {
+  background-color: #1c1811;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.5), transparent 7%, transparent 93%, rgba(0,0,0,.5)),
+    radial-gradient(120% 90% at 50% -20%, rgba(201,164,90,.12), transparent 60%),
+    linear-gradient(180deg, #1e1a13, #13100b);
+}
+html[data-style='scroll'] .page::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  top: -15px;
+  height: 30px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #7c5c35, #3f2c17 55%, #6b4f2e);
+  box-shadow:
+    0 10px 22px rgba(0,0,0,.5),
+    inset 0 2px 5px rgba(255,220,160,.3),
+    inset 0 -3px 6px rgba(0,0,0,.4);
+  z-index: 4;
+}
+/* Нижний валик — «разворачивающийся» край: держится у низа экрана при прокрутке */
+html[data-style='scroll'] body::after {
+  content: '';
+  position: fixed;
+  left: max(0px, calc(50% - 393px));
+  right: max(0px, calc(50% - 393px));
+  bottom: 0;
+  height: 28px;
+  z-index: 40;
+  pointer-events: none;
+  border-radius: 14px 14px 0 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,0) 55%),
+    linear-gradient(180deg, #7c5c35, #3f2c17 60%, #6b4f2e);
+  box-shadow: 0 -10px 22px rgba(0,0,0,.45), inset 0 2px 4px rgba(255,220,160,.28);
+  transform: translateY(calc(var(--roll, 0) * -4px));
+}
+
+/* --- HUD (переключатели) -------------------------------------------------- */
+.hud {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-accent);
+  font-size: .72rem;
+  letter-spacing: .08em;
+}
+.hud button {
+  cursor: pointer;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  padding: .4em .8em;
+  font: inherit;
+  letter-spacing: inherit;
+  backdrop-filter: blur(6px);
+  transition: background .2s, color .2s, border-color .2s;
+}
+.hud button:hover { border-color: var(--accent); color: var(--accent); }
+.hud__theme {
+  width: 2.2em;
+  height: 2.2em;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: .95rem;
+}
+.hud__icon::before { content: '☾'; }
+html[data-theme='dark'] .hud__icon::before { content: '☀'; }
+.hud__styles { display: flex; gap: 4px; }
+.hud__styles button.is-active {
+  background: var(--accent);
+  color: var(--page);
+  border-color: var(--accent);
+}
+
+/* --- Текст ---------------------------------------------------------------- */
+.anketa__body { color: var(--text); }
+.anketa__body p { margin: 0 0 1.1em; color: var(--text-soft); }
+.anketa__body strong { color: var(--text); font-weight: 600; }
+.anketa__body a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+.anketa__body ul, .anketa__body ol { margin: 0 0 1.2em; padding-left: 1.3em; }
+.anketa__body li { margin: 0 0 .4em; color: var(--text-soft); }
+.anketa__body li::marker { color: var(--accent); }
+
+/* Спецификация (Имя : значение) — вместо таблицы */
+.anketa__body dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .55rem clamp(1rem, 4vw, 2rem);
+  margin: clamp(1.1rem, 3vw, 1.6rem) 0;
+}
+.anketa__body dt {
+  font-family: var(--font-accent);
+  font-size: .8em;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: .15em;
+}
+.anketa__body dd {
+  margin: 0;
+  color: var(--text);
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--line);
+}
+.anketa__body dd:last-of-type { border-bottom: 0; }
+
+/* --- Заголовки разделов --------------------------------------------------- */
+.anketa__body h2 {
+  margin: clamp(2.2rem, 6vw, 3.2rem) 0 clamp(1.1rem, 3vw, 1.5rem);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 1.4vw + 1rem, 1.8rem);
+  line-height: 1.1;
+  color: var(--text);
+}
+.anketa__body h3 {
+  margin: 1.8rem 0 .7rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1vw + .9rem, 1.4rem);
+  color: var(--text);
+}
+
+/* Свиток: заголовок с золотыми хайрлайнами */
+html[data-style='scroll'] .anketa__body h2 {
+  font-family: var(--font-accent);
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-size: clamp(1.05rem, 1vw + .85rem, 1.3rem);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+html[data-style='scroll'] .anketa__body h2::before,
+html[data-style='scroll'] .anketa__body h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line));
+}
+html[data-style='scroll'] .anketa__body h2::after {
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+
+/* Тушь: заголовок с чёрной полосой */
+html[data-style='ink'] .anketa__body h2 {
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border-bottom: 3px solid var(--text);
+  padding-bottom: .35rem;
+}
+
+/* Море: заголовок с волной-подчёркиванием */
+html[data-style='sea'] .anketa__body h2 {
+  font-family: var(--font-accent);
+  font-weight: 400;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-size: clamp(1.1rem, 1vw + .9rem, 1.4rem);
+  color: var(--accent);
+  padding-bottom: .5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4 T30 4 T40 4' fill='none' stroke='%23166b86' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 40px 8px;
+}
+html[data-style='sea'][data-theme='dark'] .anketa__body h2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4 T30 4 T40 4' fill='none' stroke='%236fc0d8' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+/* Абстракт: заголовок с градиентным подчёркиванием */
+html[data-style='abstract'] .anketa__body h2 {
+  font-family: var(--font-accent);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: clamp(1.15rem, 1vw + .95rem, 1.45rem);
+  color: var(--text);
+  padding-bottom: .5rem;
+  background-image: linear-gradient(90deg, var(--accent), var(--accent-2), transparent);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 5rem 3px;
+}
+
+/* Заморье: простой заголовок как на форуме */
+html[data-style='zamorie'] .anketa__body h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 1vw + .95rem, 1.5rem);
+  color: var(--text);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: .35rem;
+}
+html[data-style='zamorie'] .anketa__body .is-lead::first-letter {
+  float: none;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+/* Буквица у первого абзаца (класс ставит embed.js) */
+.anketa__body .is-lead::first-letter {
+  float: left;
+  margin: .02em .1em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.3em;
+  line-height: .8;
+  color: var(--accent);
+}
+html[data-style='ink'] .anketa__body .is-lead::first-letter { font-weight: 700; }
+
+/* --- Картинки ------------------------------------------------------------- */
+.art { display: none; }
+html[data-style='scroll'] .art--scroll,
+html[data-style='ink'] .art--ink,
+html[data-style='sea'] .art--sea,
+html[data-style='abstract'] .art--abstract,
+html[data-style='zamorie'] .art--zamorie { display: block; }
+
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Паспарту-рамка вокруг картинок, своя для каждого стиля */
+.hero__art, .split__art, .fig__inner { position: relative; }
+
+html[data-style='scroll'] .hero__art,
+html[data-style='scroll'] .split__art,
+html[data-style='scroll'] .fig__inner {
+  padding: 9px;
+  background: linear-gradient(160deg, #f7f0de, #e7d8b7);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: 0 12px 26px var(--ink-shadow);
+}
+html[data-style='scroll'] .art img { filter: sepia(.32) saturate(1.12) contrast(1.03); }
+
+html[data-style='ink'] .hero__art,
+html[data-style='ink'] .split__art,
+html[data-style='ink'] .fig__inner {
+  padding: 0;
+  background: #f7f7f4;
+  border: 3px solid #141414;
+  box-shadow: 6px 6px 0 var(--accent);
+}
+html[data-style='ink'] .art img { filter: grayscale(1) contrast(1.1); }
+
+html[data-style='sea'] .hero__art,
+html[data-style='sea'] .split__art,
+html[data-style='sea'] .fig__inner {
+  padding: 9px;
+  background: linear-gradient(160deg, #eaf4f8, #cfe4ec);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 12px 26px var(--ink-shadow);
+}
+html[data-style='sea'] .art img { filter: contrast(1.03) saturate(1.02); }
+
+html[data-style='abstract'] .hero__art,
+html[data-style='abstract'] .split__art,
+html[data-style='abstract'] .fig__inner {
+  padding: 3px;
+  background: linear-gradient(135deg, #0e9b84, #8fd14f 55%, #d98513);
+  border-radius: 12px;
+  box-shadow: 0 14px 32px var(--ink-shadow);
+}
+html[data-style='abstract'] .art img { border-radius: 10px; filter: saturate(1.12) contrast(1.04); }
+
+html[data-style='zamorie'] .hero__art,
+html[data-style='zamorie'] .split__art,
+html[data-style='zamorie'] .fig__inner {
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px var(--ink-shadow);
+  overflow: hidden;
+}
+html[data-style='zamorie'] .art img { border-radius: 6px; }
+
+/* --- Hero ----------------------------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+.hero__kicker {
+  margin: 0 0 .5rem;
+  font-family: var(--font-accent);
+  font-size: clamp(.7rem, .7vw + .55rem, .82rem);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  line-height: 1;
+  color: var(--text);
+}
+.hero__subtitle {
+  margin: .7rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1vw + .8rem, 1.2rem);
+  color: var(--muted);
+}
+.hero__art { width: clamp(150px, 34vw, 300px); }
+
+/* Тушь: имя с чёрной плашкой */
+html[data-style='ink'] .hero__name {
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+html[data-style='ink'] .hero__name::after {
+  content: '';
+  display: block;
+  width: 3.2em;
+  height: 5px;
+  margin-top: .35rem;
+  background: var(--accent);
+}
+
+/* --- Split (картинка обтекается текстом) ---------------------------------- */
+.split {
+  display: block;
+  margin: clamp(1.2rem, 3.5vw, 2rem) 0;
+}
+.split::after { content: ''; display: table; clear: both; }
+.split__art {
+  float: left;
+  width: 36%;
+  max-width: 300px;
+  margin: .25rem clamp(1rem, 3vw, 1.6rem) 1rem 0;
+}
+.split--right .split__art {
+  float: right;
+  margin: .25rem 0 1rem clamp(1rem, 3vw, 1.6rem);
+}
+.split__text > :first-child { margin-top: 0; }
+.split__text > :last-child { margin-bottom: 0; }
+
+/* --- Отдельная картинка --------------------------------------------------- */
+.fig { margin: clamp(1.2rem, 3.5vw, 2rem) 0; }
+.fig--center { width: var(--fig-w, min(100%, 520px)); margin-inline: auto; }
+.fig--full { width: 100%; }
+.fig--left, .fig--right {
+  width: var(--fig-w, 300px);
+  max-width: 46%;
+  margin-top: .3rem;
+  margin-bottom: 1rem;
+}
+.fig--left { float: left; margin-right: clamp(1rem, 3vw, 1.7rem); }
+.fig--right { float: right; margin-left: clamp(1rem, 3vw, 1.7rem); }
+.fig__inner img { filter: drop-shadow(0 14px 24px var(--ink-shadow)); }
+
+/* --- Таймлайн: вертикальная полоса по абзацам ----------------------------- */
+.timeline {
+  position: relative;
+  clear: both;
+  margin: 0;
+  padding-left: 1.8rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: .45rem;
+  top: .6rem;
+  bottom: .6rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--line));
+}
+.timeline h3 {
+  position: relative;
+  margin: 0 0 .3rem;
+  font-family: var(--font-accent);
+  font-weight: 400;
+  font-size: .78em;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.timeline h3::before {
+  content: '';
+  position: absolute;
+  left: -1.62rem;
+  top: .4em;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: var(--accent);
+}
+.timeline p { position: relative; margin: 0 0 1.4rem; }
+.timeline h3 + p { margin-top: 0; }
+.timeline p:last-child { margin-bottom: 0; }
+/* в полосе буквица не нужна */
+.timeline .is-lead::first-letter {
+  float: none;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+/* --- Эпиграф (небольшая цитата в начале раздела) -------------------------- */
+.pullquote {
+  clear: both;
+  margin: 0 0 clamp(1rem, 3vw, 1.4rem);
+  padding: .1rem 0 .1rem 1rem;
+  border-left: 2px solid var(--line);
+  text-align: left;
+  font-size: .96em;
+}
+.pullquote__mark { display: none; }
+.pullquote__body {
+  margin: 0;
+  font-style: italic;
+  color: var(--muted);
+}
+.pullquote__body p { margin: 0; color: inherit; }
+.pullquote__cite {
+  display: block;
+  margin-top: .3rem;
+  font-family: var(--font-accent);
+  font-style: normal;
+  font-size: .72em;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: .8;
+}
+
+/* --- Разделитель (простая линия) ------------------------------------------ */
+.rule {
+  height: 1px;
+  margin: clamp(2rem, 6vw, 3rem) 0;
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+html[data-style='ink'] .rule { background: var(--line); height: 2px; }
+
+/* --- Адаптив -------------------------------------------------------------- */
+@media (max-width: 620px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .hero__text { order: 2; }
+  .hero__art { order: 1; width: clamp(150px, 52vw, 240px); margin: 0 auto; }
+  .split__art,
+  .split--right .split__art { float: none; width: min(320px, 72%); margin: 0 auto 1rem; }
+  .fig--left, .fig--right { float: none; width: 100%; max-width: 100%; margin: 1.4rem 0; }
+  .fig--center { width: 100%; }
+  html[data-style='scroll'] .page { margin: 22px 8px; }
+  html[data-style='scroll'] .page::before { left: -6px; right: -6px; }
+  html[data-style='scroll'] body::after { left: 6px; right: 6px; }
+}
+
+/* --- Доступность ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

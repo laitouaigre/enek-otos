@@ -1,0 +1,22 @@
+baseURL = "/"
+defaultContentLanguage = "ru"
+title = "Энек Отос"
+
+# Анкета — одна страница. Отключаем всё лишнее.
+disableKinds = ["taxonomy", "term", "sitemap", "robotsTXT", "RSS", "404", "section"]
+
+# Встраиваемый iframe: без служебных файлов, минимум лишнего.
+[minify]
+  minifyOutput = true
+
+[markup.goldmark.extensions]
+  table = true
+  typographer = true
+  definitionList = true
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  # Ширина фрейма, под которую рассчитана вёрстка (используется как max-width)
+  frameWidth = 800

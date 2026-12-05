@@ -1,0 +1,10 @@
+{{- /* figure — отдельная картинка слота.
+     Параметры: slot, align (center|left|right|full), width, alt */ -}}
+{{- $slot := .Get "slot" -}}
+{{- if not $slot }}{{ errorf "figure: не задан slot" }}{{ end -}}
+{{- $align := .Get "align" | default "center" -}}
+{{- $width := .Get "width" | default "" -}}
+{{- $alt := .Get "alt" | default "" -}}
+<figure class="fig fig--{{ $align }}"{{ with $width }} style="--fig-w: {{ . }}"{{ end }}>
+  <div class="fig__inner">{{ partial "art.html" (dict "slot" $slot "alt" $alt) }}</div>
+</figure>

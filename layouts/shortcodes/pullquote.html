@@ -1,0 +1,10 @@
+{{- $cite := .Get "cite" | default "" -}}
+<blockquote class="pullquote">
+<div class="pullquote__mark" aria-hidden="true">&ldquo;</div>
+<div class="pullquote__body">
+
+{{ .Inner }}
+
+</div>
+{{- with $cite }}<cite class="pullquote__cite">{{ . }}</cite>{{ end }}
+</blockquote>

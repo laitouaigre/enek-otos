@@ -1,0 +1,27 @@
+{{- /* image — выводит <picture> (webp + jpg). Источник — assets/images (оригиналы).
+     Принимает словарь: src, alt, loading, sizes, widths, class. */ -}}
+{{- $src := .src -}}
+{{- $res := resources.Get (printf "images/%s" $src) -}}
+{{- if not $res }}{{ errorf "image: не найдено изображение assets/images/%s" $src }}{{ end -}}
+{{- $alt := .alt | default "" -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $sizes := .sizes | default "min(760px, 92vw)" -}}
+{{- $widths := .widths | default (slice 400 760 1100) -}}
+{{- $class := .class | default "" -}}
+
+{{- $srcset := slice -}}
+{{- $fallback := $res -}}
+{{- range $widths -}}
+  {{- if ge $res.Width . -}}
+    {{- $r := $res.Resize (printf "%dx webp q85" .) -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink .) -}}
+    {{- $fallback = $r -}}
+  {{- end -}}
+{{- end -}}
+{{- $jpg := $res.Resize "760x jpg q86" -}}
+<picture class="{{ $class }}">
+  {{- if $srcset }}
+  <source type="image/webp" srcset="{{ delimit $srcset ", " }}" sizes="{{ $sizes }}">
+  {{- end }}
+  <img src="{{ $jpg.RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async" width="{{ $res.Width }}" height="{{ $res.Height }}">
+</picture>

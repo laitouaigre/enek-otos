@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru" data-style="scroll" data-theme="light">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <div class="hud" data-hud>
+    <button class="hud__theme" type="button" data-theme-toggle aria-label="Сменить тему">
+      <span class="hud__icon" aria-hidden="true"></span>
+    </button>
+    <div class="hud__styles" role="group" aria-label="Стиль оформления">
+      <button type="button" data-style-btn="scroll">Свиток</button>
+      <button type="button" data-style-btn="ink">Тушь</button>
+      <button type="button" data-style-btn="sea">Море</button>
+      <button type="button" data-style-btn="abstract">Абстракт</button>
+      <button type="button" data-style-btn="zamorie">Заморье</button>
+    </div>
+  </div>
+
+  <div class="page" id="anketa">
+    {{ partial "hero.html" . }}
+
+    <main class="anketa">
+      <article class="anketa__body">
+        {{ .Content }}
+      </article>
+    </main>
+  </div>
+
+  {{- $js := resources.Get "js/embed.js" | resources.Minify | resources.Fingerprint -}}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>
