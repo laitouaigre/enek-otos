@@ -160,9 +160,9 @@
     parent.appendChild(box);
     makeBubbles(box, count, minDur, maxDur, minSize, maxSize);
   }
-  bubbleLayer(document.querySelector('.hero'), 52, 18, 34, 5, 18);
+  bubbleLayer(document.querySelector('.hero'), 52, 30, 55, 5, 18);
   Array.prototype.forEach.call(document.querySelectorAll('.anketa__body h2'), function (h) {
-    bubbleLayer(h, 18, 14, 26, 4, 11);
+    bubbleLayer(h, 18, 4, 8, 4, 11);
   });
 
   /* --- Заморье: корабли --------------------------------------------------- */

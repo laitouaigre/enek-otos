@@ -13,7 +13,6 @@ img { max-width: 100%; }
   --font-display: 'Cormorant Garamond', 'PT Serif', Georgia, serif;
   --font-accent: var(--font-display);
   --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --grain: .45;
   --radius: 4px;
   --pad-x: clamp(1.1rem, 4vw, 2.4rem);
   --tear: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%20preserveAspectRatio='none'%3E%3Cpath%20fill='white'%20d='M0.41,0.0%20L0.5,3.45%20L0.83,6.9%20L0.42,10.34%20L0.46,13.79%20L0.53,17.24%20L0.17,20.69%20L0.46,24.14%20L0.57,27.59%20L0.71,31.03%20L0.08,34.48%20L0.27,37.93%20L0.08,41.38%20L0.73,44.83%20L0.62,48.28%20L0.04,51.72%20L0.88,55.17%20L0.87,58.62%20L0.59,62.07%20L0.55,65.52%20L0.14,68.97%20L0.01,72.41%20L0.48,75.86%20L0.05,79.31%20L0.17,82.76%20L0.22,86.21%20L0.03,89.66%20L0.42,93.1%20L0.4,96.55%20L0.76,100.0%20L99.76,100.0%20L99.3,96.55%20L99.43,93.1%20L99.93,89.66%20L99.64,86.21%20L99.12,82.76%20L99.58,79.31%20L99.18,75.86%20L99.81,72.41%20L100.0,68.97%20L99.24,65.52%20L99.14,62.07%20L99.65,58.62%20L99.24,55.17%20L99.64,51.72%20L99.31,48.28%20L99.94,44.83%20L99.74,41.38%20L99.79,37.93%20L99.72,34.48%20L99.36,31.03%20L99.24,27.59%20L99.1,24.14%20L99.1,20.69%20L99.75,17.24%20L99.59,13.79%20L99.4,10.34%20L99.55,6.9%20L99.42,3.45%20L99.53,0.0%20Z'/%3E%3C/svg%3E");
@@ -39,7 +38,6 @@ html[data-style='scroll'] {
   --panel: rgba(255,251,240,.55);
   --panel-border: rgba(154,106,44,.3);
   --ink-shadow: rgba(60,44,18,.28);
-  --grain: .5;
 }
 html[data-style='scroll'][data-theme='dark'] {
   --page: #26241f;
@@ -55,7 +53,6 @@ html[data-style='scroll'][data-theme='dark'] {
   --panel: rgba(60,56,48,.5);
   --panel-border: rgba(165,61,73,.34);
   --ink-shadow: rgba(0,0,0,.65);
-  --grain: .3;
 }
 
 /* ==========================================================================
@@ -64,8 +61,8 @@ html[data-style='scroll'][data-theme='dark'] {
 html[data-style='ink'] {
   --font-display: 'Balsamiq Sans', 'Oswald', sans-serif;
   --font-accent: 'Balsamiq Sans', 'Oswald', sans-serif;
-  --page: #f4f4f1;
-  --bg: #f4f4f1;
+  --page: #ffffff;
+  --bg: #ffffff;
   --text: #141414;
   --text-soft: #333;
   --muted: #6c6c6c;
@@ -75,11 +72,10 @@ html[data-style='ink'] {
   --panel: rgba(255,255,255,.6);
   --panel-border: rgba(0,0,0,.5);
   --ink-shadow: rgba(0,0,0,.2);
-  --grain: .4;
 }
 html[data-style='ink'][data-theme='dark'] {
-  --page: #0f0f10;
-  --bg: #0f0f10;
+  --page: #1a1a1a;
+  --bg: #1a1a1a;
   --text: #f1f1f1;
   --text-soft: #cfcfcf;
   --muted: #8f8f8f;
@@ -89,7 +85,6 @@ html[data-style='ink'][data-theme='dark'] {
   --panel: rgba(255,255,255,.06);
   --panel-border: rgba(255,255,255,.4);
   --ink-shadow: rgba(0,0,0,.7);
-  --grain: .3;
 }
 
 /* ==========================================================================
@@ -109,7 +104,6 @@ html[data-style='sea'] {
   --panel: rgba(255,255,255,.5);
   --panel-border: rgba(22,107,134,.3);
   --ink-shadow: rgba(10,40,55,.28);
-  --grain: .35;
 }
 html[data-style='sea'][data-theme='dark'] {
   --page: #0b1c27;
@@ -125,7 +119,6 @@ html[data-style='sea'][data-theme='dark'] {
   --panel: rgba(20,50,66,.5);
   --panel-border: rgba(111,192,216,.28);
   --ink-shadow: rgba(0,0,0,.6);
-  --grain: .3;
 }
 
 /* ==========================================================================
@@ -147,7 +140,6 @@ html[data-style='abstract'] {
   --panel: rgba(255,255,255,.5);
   --panel-border: rgba(14,155,132,.25);
   --ink-shadow: rgba(10,60,50,.3);
-  --grain: .4;
 }
 html[data-style='abstract'][data-theme='dark'] {
   --page: #07161a;
@@ -164,7 +156,6 @@ html[data-style='abstract'][data-theme='dark'] {
   --panel: rgba(16,40,42,.5);
   --panel-border: rgba(63,208,176,.25);
   --ink-shadow: rgba(0,0,0,.6);
-  --grain: .3;
 }
 
 /* ==========================================================================
@@ -184,7 +175,6 @@ html[data-style='zamorie'] {
   --panel: #f7f7f7;
   --panel-border: #e6e6e6;
   --ink-shadow: rgba(0,0,0,.14);
-  --grain: 0;
 }
 html[data-style='zamorie'][data-theme='dark'] {
   --page: #1a1a1a;
@@ -198,7 +188,6 @@ html[data-style='zamorie'][data-theme='dark'] {
   --panel: #212121;
   --panel-border: #2e2e2e;
   --ink-shadow: rgba(0,0,0,.5);
-  --grain: 0;
 }
 
 /* --- Основа --------------------------------------------------------------- */
@@ -215,17 +204,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: var(--grain);
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 .page {
   position: relative;
   z-index: 1;
@@ -234,6 +212,13 @@ body::before {
   margin: 0 auto;
   padding: clamp(1.6rem, 4vw, 3rem) 0 clamp(1.2rem, 3vw, 2rem);
 }
+/* Тушь: рамка вокруг всего контента (та же толщина, что у панелей) */
+html[data-style='ink'] #anketa {
+  border: 2px solid var(--text);
+  padding: clamp(1.2rem, 3vw, 2rem) var(--pad-x) clamp(1.4rem, 3vw, 2.2rem);
+}
+html[data-style='ink'] .anketa__body { padding: 0; }
+html[data-style='ink'] .hud { padding: 0; }
 
 /* --- СВИТОК: состаренный пергамент на столе, рваные края, валики ----------- */
 html[data-style='scroll'] body {
@@ -290,17 +275,17 @@ html[data-style='scroll'][data-theme='dark'] .page::after {
 }
 /* --- HUD (переключатели) -------------------------------------------------- */
 .hud {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  z-index: 50;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 6px;
+  margin: 0 0 clamp(.6rem, 2vw, 1rem);
+  padding: 0 var(--pad-x);
   font-family: var(--font-accent);
   font-size: .72rem;
   letter-spacing: .08em;
 }
+html[data-style='scroll'] .hud { padding: 0; }
 .hud button {
   cursor: pointer;
   color: var(--text);
@@ -558,20 +543,23 @@ html[data-style='scroll'] .art img { filter: sepia(.32) saturate(1.12) contrast(
 html[data-style='ink'] .hero__art,
 html[data-style='ink'] .split__art,
 html[data-style='ink'] .fig__inner {
-  --frame-pad: 2px;
-  padding: 2px;
+  --frame-pad: 0;
+  padding: 0;
   background: var(--text);
   border: 0;
   box-shadow: none;
   border-radius: 0;
-  transform: rotate(-.5deg);
 }
-html[data-style='ink'] .hero__art { clip-path: polygon(0 13px, 13px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
-html[data-style='ink'] .fig__inner { clip-path: polygon(0 13px, 13px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
-/* скосы картинок — зеркально фаске панели секции (у нечётной панели скос низ-право → у картинки низ-лево) */
-html[data-style='ink'] .panel:nth-of-type(odd) .split__art { clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
-html[data-style='ink'] .panel:nth-of-type(even) .split__art { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 13px 100%, 0 calc(100% - 13px)); }
-html[data-style='ink'] .split__art { clip-path: polygon(0 13px, 13px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
+/* Тушь: у картинки — ОДИН скос, внизу со стороны текста. Границы прямые (без наклона). */
+html[data-style='ink'] .split--left .split__art,
+html[data-style='ink'] .fig__inner { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%); }
+html[data-style='ink'] .split--right .split__art,
+html[data-style='ink'] .hero__art { clip-path: polygon(0 0, 100% 0, 100% 100%, 40px 100%, 0 calc(100% - 40px)); }
+/* рамка по контуру, включая скос: картинка обрезана на 2px внутрь, фон-рамка проступает */
+html[data-style='ink'] .split--left .split__art img,
+html[data-style='ink'] .fig__inner img { clip-path: polygon(2px 2px, calc(100% - 2px) 2px, calc(100% - 2px) calc(100% - 41px), calc(100% - 41px) calc(100% - 2px), 2px calc(100% - 2px)); }
+html[data-style='ink'] .split--right .split__art img,
+html[data-style='ink'] .hero__art img { clip-path: polygon(2px 2px, calc(100% - 2px) 2px, calc(100% - 2px) calc(100% - 2px), 41px calc(100% - 2px), 2px calc(100% - 41px)); }
 html[data-style='ink'] .art img { filter: grayscale(1) contrast(1.1); }
 
 /* Тушь: манга-панели — «кривая» рамка со скосом одного угла вокруг секции */
@@ -685,9 +673,16 @@ html[data-style='zamorie'] .art img { border-radius: 6px; }
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  text-align: center;
   min-width: 0;
 }
-.hero__name { margin: 0; }
+.hero__stats .hero__name {
+  margin: 0 0 .2rem;
+  font-size: clamp(1.6rem, 2.4vw + 1rem, 2.2rem);
+  line-height: 1.12;
+  color: var(--text);
+}
 .hero__subtitle {
   margin: .55rem 0 0;
   font-family: var(--font-display);
@@ -705,6 +700,7 @@ html[data-style='zamorie'] .art img { border-radius: 6px; }
 .hero__stats dd {
   margin: 0;
   font-family: var(--font-accent);
+  font-size: clamp(1.04rem, .55vw + .98rem, 1.18rem);
   color: var(--text);
 }
 .hero__art {
@@ -722,6 +718,7 @@ html[data-style='ink'] .hero__name { letter-spacing: .01em; }
 .headnav {
   margin-bottom: clamp(1.4rem, 4vw, 2.2rem);
   padding: clamp(.9rem, 3vw, 1.4rem) var(--pad-x);
+  border-bottom: 1px solid var(--line);
   text-align: center;
 }
 .headnav__quote {
@@ -857,23 +854,17 @@ html[data-style='zamorie'] .anketa__body h2 .h2-text { position: relative; z-ind
   margin: clamp(1rem, 3vw, 1.6rem) 0;
   padding: 0;
   display: grid;
-  gap: .7rem;
-}
-.gear__item {
-  display: grid;
   grid-template-columns: max-content minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(.7rem, 2.5vw, 1.4rem);
-  padding: .7rem 0;
-  border: 0;
-  background: none;
+  column-gap: clamp(.7rem, 2.5vw, 1.4rem);
+  row-gap: clamp(.7rem, 2.5vw, 1.1rem);
 }
+.gear__item { display: contents; }
 .gear__name {
   margin: 0;
   font-family: var(--font-body);
-  font-size: .9em;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-size: .95em;
+  letter-spacing: .02em;
   color: var(--accent);
   white-space: nowrap;
 }
