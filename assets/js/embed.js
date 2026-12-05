@@ -6,8 +6,8 @@
  *
  * Входящие (родитель → фрейм):
  *   { source:'host', type:'theme', value:'dark'|'light' }
- *   { source:'host', type:'style', value:'scroll'|'ink'|'sea' }
- *   { source:'host', type:'init', theme:'dark'|'light', style:'scroll'|'ink'|'sea' }
+ *   { source:'host', type:'style', value:'scroll'|'ink'|'sea'|'abstract'|'zamorie' }
+ *   { source:'host', type:'init', theme:'dark'|'light', style:'scroll'|'ink'|'sea'|'abstract'|'zamorie' }
  */
 (function () {
   'use strict';
@@ -94,7 +94,7 @@
     parent.appendChild(cv);
     networks.push(setupNetwork(cv, minCount));
   }
-  /* сети точек: шапка, нижняя полоса и каждый заголовок */
+  /* сети точек: шапка и каждый заголовок */
   addNetCanvas(document.querySelector('.hero'));
   Array.prototype.forEach.call(document.querySelectorAll('.anketa__body h2'), function (h) {
     var span = document.createElement('span');

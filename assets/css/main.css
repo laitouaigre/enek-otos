@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Энек Отос — три оформления: Свиток (scroll), Тушь (ink), Море (sea).
-   Плюс светлая/тёмная тема. Переключается через html[data-style][data-theme].
+   Энек Отос — пять оформлений: Свиток (scroll), Тушь (ink), Море (sea),
+   Абстракт (abstract), Заморье (zamorie). Плюс светлая/тёмная тема.
+   Переключается через html[data-style][data-theme].
    ========================================================================== */
 
 /* --- Сброс ---------------------------------------------------------------- */
@@ -23,7 +24,7 @@ img { max-width: 100%; }
    1. СВИТОК / ПЕРГАМЕНТ
    ========================================================================== */
 html[data-style='scroll'] {
-  --font-display: 'Marck Script', 'Yeseva One', cursive;
+  --font-display: 'Marck Script', cursive;
   --page: #efe3c8;
   --bg:
     radial-gradient(130% 90% at 50% -20%, rgba(210,178,120,.35), transparent 60%),
@@ -59,8 +60,8 @@ html[data-style='scroll'][data-theme='dark'] {
    2. ТУШЬ / МАНГА
    ========================================================================== */
 html[data-style='ink'] {
-  --font-display: 'Balsamiq Sans', 'Oswald', sans-serif;
-  --font-accent: 'Balsamiq Sans', 'Oswald', sans-serif;
+  --font-display: 'Balsamiq Sans', sans-serif;
+  --font-accent: 'Balsamiq Sans', sans-serif;
   --page: #ffffff;
   --bg: #ffffff;
   --text: #141414;
@@ -220,7 +221,7 @@ html[data-style='ink'] #anketa {
 html[data-style='ink'] .anketa__body { padding: 0; }
 html[data-style='ink'] .hud { padding: 0; }
 
-/* --- СВИТОК: состаренный пергамент на столе, рваные края, валики ----------- */
+/* --- СВИТОК: состаренный пергамент на столе, рваные края ------------------ */
 html[data-style='scroll'] body {
   background-color: #2a2116;
   background-image: radial-gradient(130% 90% at 50% 0%, #3a2d1d, #19130d 72%);
@@ -390,17 +391,6 @@ html[data-style='scroll'] .anketa__body h2::after {
   -webkit-mask: var(--flourish) center / contain no-repeat;
   mask: var(--flourish) center / contain no-repeat;
 }
-html[data-style='scroll'] .anketa__body h2::before,
-html[data-style='scroll'] .anketa__body h2::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--line));
-}
-html[data-style='scroll'] .anketa__body h2::after {
-  background: linear-gradient(90deg, var(--line), transparent);
-}
-
 /* Тушь: манга-панель заголовка (текст) */
 html[data-style='ink'] .anketa__body h2 {
   position: relative;
@@ -667,8 +657,6 @@ html[data-style='zamorie'] .art img { border-radius: 6px; }
   border-bottom: 1px solid var(--line);
   margin-bottom: clamp(1rem, 3vw, 1.6rem);
 }
-/* нижняя полоса для фоновых анимаций — убрана */
-.anim-bottom { display: none !important; }
 .hero__info {
   display: flex;
   flex-direction: column;
