@@ -9,6 +9,9 @@
 html, body { margin: 0; padding: 0; }
 img { max-width: 100%; }
 
+/* Пока не загрузились шрифты — контент скрыт; класс снимается из JS (таймаут 3с) */
+html.fonts-loading #anketa { visibility: hidden; }
+
 /* --- Общие шрифты --------------------------------------------------------- */
 :root {
   --font-display: 'Cormorant Garamond', 'PT Serif', Georgia, serif;

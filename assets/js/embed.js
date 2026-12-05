@@ -31,6 +31,26 @@
     requestAnimationFrame(function () { scheduled = false; sendHeight(); });
   }
 
+  /* --- шрифты: держим контент скрытым, пока не загрузятся (таймаут 3 с) --- */
+  (function fontGate() {
+    var TIMEOUT = 3000;
+    var revealed = false;
+    function reveal(disableWebfonts) {
+      if (revealed) return;
+      revealed = true;
+      if (disableWebfonts) {
+        var gf = document.getElementById('gf');
+        if (gf) gf.disabled = true;   // убрать webfonts, чтобы позже не подменялись
+      }
+      root.classList.remove('fonts-loading');
+      scheduleHeight();
+    }
+    if (!(document.fonts && document.fonts.ready)) { reveal(false); return; }
+    var timer = setTimeout(function () { reveal(true); }, TIMEOUT);
+    document.fonts.ready.then(function () { clearTimeout(timer); reveal(false); },
+      function () { clearTimeout(timer); reveal(true); });
+  })();
+
   /* --- Абстракт: сеть плавающих точек ------------------------------------- */
   function setupNetwork(canvas, minCount) {
     var ctx = canvas.getContext && canvas.getContext('2d');
