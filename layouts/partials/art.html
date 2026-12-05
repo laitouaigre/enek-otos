@@ -9,32 +9,36 @@
       "ink"      "art-black-and-white-incircle.jpg"
       "sea"      "color-art-lookdown.jpg"
       "abstract" "color-recursion.jpg"
-      "zamorie"  "art-colored-incircle.jpg")
+      "zamorie"  "art-colored-incircle.jpg"
+      "astro"    "color-papirus-sphere.jpg")
   "portrait" (dict
       "scroll"   "color-art-roundsitting.jpg"
       "ink"      "art-black-and-white-bench.jpg"
       "sea"      "color-paint-curious.jpg"
       "abstract" "digital-hq-abstractsitting.jpg"
-      "zamorie"  "color-art-lookdown.jpg")
+      "zamorie"  "color-art-lookdown.jpg"
+      "astro"    "color-recursion.jpg")
   "mood"     (dict
       "scroll"   "rounded-color-medallion.jpg"
       "ink"      "manga-shy.jpg"
       "sea"      "color-paint-sitting.jpg"
       "abstract" "colorful-art-magical.jpg"
-      "zamorie"  "color-papirus-sphere.jpg")
+      "zamorie"  "color-papirus-sphere.jpg"
+      "astro"    "meme-pentagram.jpg")
   "story"    (dict
       "scroll"   "colorful-art-cheeky.jpg"
       "ink"      "manga-aurua.jpg"
       "sea"      "color-spell-lowq-magicspell.jpg"
       "abstract" "color-paint-sitting.jpg"
-      "zamorie"  "color-art-roundsitting.jpg")
+      "zamorie"  "color-art-roundsitting.jpg"
+      "astro"    "color-spell-lowq-magicspell.jpg")
 -}}
 {{- $map := index $art $slot -}}
 {{- if not $map }}{{ errorf "art: неизвестный слот %q" $slot }}{{ end -}}
 {{- $alt := .alt | default "" -}}
 {{- $loading := .loading | default "lazy" -}}
 {{- $sizes := .sizes | default "min(760px, 92vw)" -}}
-{{- range $style := slice "scroll" "ink" "sea" "abstract" "zamorie" -}}
+{{- range $style := slice "scroll" "ink" "sea" "abstract" "zamorie" "astro" -}}
   {{- $file := index $map $style -}}
   {{- if $file -}}
     {{- partial "image.html" (dict "src" $file "alt" $alt "loading" $loading "sizes" $sizes "class" (printf "art art--%s" $style)) -}}

@@ -6,8 +6,8 @@
  *
  * Входящие (родитель → фрейм):
  *   { source:'host', type:'theme', value:'dark'|'light' }
- *   { source:'host', type:'style', value:'scroll'|'ink'|'sea'|'abstract'|'zamorie' }
- *   { source:'host', type:'init', theme:'dark'|'light', style:'scroll'|'ink'|'sea'|'abstract'|'zamorie' }
+ *   { source:'host', type:'style', value:'scroll'|'ink'|'sea'|'abstract'|'zamorie'|'astro' }
+ *   { source:'host', type:'init', theme:'dark'|'light', style:'scroll'|'ink'|'sea'|'abstract'|'zamorie'|'astro' }
  */
 (function () {
   'use strict';
@@ -15,7 +15,7 @@
   var root = document.documentElement;
   var STYLE_KEY = 'anketa-style';
   var THEME_KEY = 'anketa-theme';
-  var STYLES = ['scroll', 'ink', 'sea', 'abstract', 'zamorie'];
+  var STYLES = ['scroll', 'ink', 'sea', 'abstract', 'zamorie', 'astro'];
 
   /* --- высота ------------------------------------------------------------- */
   function sendHeight() {
@@ -165,6 +165,46 @@
     bubbleLayer(h, 18, 4, 8, 4, 11);
   });
 
+  /* --- Звездочёт: мерцающие звёзды ---------------------------------------- */
+  function starLayer(parent, count) {
+    if (!parent) return;
+    var box = document.createElement('div');
+    box.className = 'stars';
+    box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < count; i++) {
+      var s = document.createElement('span');
+      var size = 1 + Math.random() * 2.2;
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.top = (Math.random() * 100) + '%';
+      s.style.width = size.toFixed(1) + 'px';
+      s.style.height = size.toFixed(1) + 'px';
+      s.style.animationDuration = (2.4 + Math.random() * 3.6).toFixed(2) + 's';
+      s.style.animationDelay = (-Math.random() * 6).toFixed(2) + 's';
+      box.appendChild(s);
+    }
+    parent.appendChild(box);
+  }
+  starLayer(document.querySelector('.hero'), 46);
+  Array.prototype.forEach.call(document.querySelectorAll('.anketa__body h2'), function (h) {
+    starLayer(h, 14);
+  });
+
+  /* падающая звезда — редко, только в шапке */
+  (function shootingStars() {
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    for (var i = 0; i < 2; i++) {
+      var s = document.createElement('span');
+      s.className = 'shooting-star';
+      s.setAttribute('aria-hidden', 'true');
+      s.style.top = (4 + Math.random() * 26).toFixed(1) + '%';
+      s.style.left = (48 + Math.random() * 42).toFixed(1) + '%';
+      s.style.animationDuration = (16 + Math.random() * 14).toFixed(1) + 's';
+      s.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
+      hero.appendChild(s);
+    }
+  })();
+
   /* --- Заморье: корабли --------------------------------------------------- */
   (function makeHarbor() {
     function ship(c) {
@@ -239,11 +279,11 @@
     var steps = [], i;
     if (withTypo && full.length > 3) {
       // Печатаем имя с «осечкой» в концовке, стираем её и дописываем верную.
-      // «Энек Оцеа»: печатается «Энек Отсос» -> стирается «тсос» -> дописывается «цеа».
+      // «Энек Оцеа»: печатается «Энек Отсоцеа» -> стирается «тсоцеа» -> дописывается «цеа».
       var rightTail = 'цеа';               // правильная концовка
-      var wrongTail = 'тсос';              // осечка (по привычке к прежнему имени)
+      var wrongTail = 'тсоцеа';            // осечка, созвучная «Оцеа»
       var head = full.slice(0, full.length - rightTail.length);   // «Энек О»
-      var typo = head + wrongTail;         // «Энек Отсос»
+      var typo = head + wrongTail;         // «Энек Отсоцеа»
       for (i = 0; i < typo.length; i++) steps.push({ t: 'type', c: typo[i] });
       steps.push({ t: 'pause', ms: 650 });
       for (i = 0; i < wrongTail.length; i++) steps.push({ t: 'del' });
