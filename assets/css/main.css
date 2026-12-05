@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Энек Оцеа — шесть оформлений: Свиток (scroll), Тушь (ink), Море (sea),
-   Абстракт (abstract), Заморье (zamorie), Звездочёт (astro).
+   Энек Оцеа — семь оформлений: Свиток (scroll), Тушь (ink), Море (sea),
+   Абстракт (abstract), Заморье (zamorie), Звездочёт (astro), Огонь (fire).
    Плюс светлая/тёмная тема. Переключается через html[data-style][data-theme].
    ========================================================================== */
 
@@ -229,6 +229,44 @@ html[data-style='astro'][data-theme='dark'] {
   --panel: rgba(30,28,60,.5);
   --panel-border: rgba(212,175,55,.28);
   --ink-shadow: rgba(0,0,0,.6);
+}
+
+/* ==========================================================================
+   7. ОГОНЬ (тёплая палитра, угли и искры)
+   ========================================================================== */
+html[data-style='fire'] {
+  --font-display: 'Oswald', 'Jost', sans-serif;
+  --font-accent: 'Oswald', 'Jost', sans-serif;
+  --page: #f7ebda;
+  --bg:
+    radial-gradient(120% 80% at 50% -10%, rgba(224,138,30,.28), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, rgba(179,32,42,.16), transparent 70%),
+    linear-gradient(180deg, #fbf1e2, #f0dcc0);
+  --text: #2a1a10;
+  --text-soft: #4a3526;
+  --muted: #8a6a4e;
+  --accent: #c0561f;
+  --accent-2: #e0972a;
+  --line: rgba(192,86,31,.4);
+  --panel: rgba(255,250,240,.55);
+  --panel-border: rgba(192,86,31,.3);
+  --ink-shadow: rgba(80,30,0,.3);
+}
+html[data-style='fire'][data-theme='dark'] {
+  --page: #180b08;
+  --bg:
+    radial-gradient(120% 80% at 50% -10%, rgba(255,122,47,.22), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, rgba(179,32,42,.18), transparent 70%),
+    linear-gradient(180deg, #24100a, #0d0605);
+  --text: #f3e2d2;
+  --text-soft: #d6b79e;
+  --muted: #a0785f;
+  --accent: #ff7a2f;
+  --accent-2: #ffd166;
+  --line: rgba(255,122,47,.35);
+  --panel: rgba(50,22,14,.5);
+  --panel-border: rgba(255,122,47,.3);
+  --ink-shadow: rgba(0,0,0,.65);
 }
 
 /* --- Основа --------------------------------------------------------------- */
@@ -549,7 +587,8 @@ html[data-style='ink'] .art--ink,
 html[data-style='sea'] .art--sea,
 html[data-style='abstract'] .art--abstract,
 html[data-style='zamorie'] .art--zamorie,
-html[data-style='astro'] .art--astro { display: block; }
+html[data-style='astro'] .art--astro,
+html[data-style='fire'] .art--fire { display: block; }
 
 .art img {
   display: block;
@@ -971,6 +1010,76 @@ html[data-style='astro'] .shooting-star {
   12%  { opacity: 1; }
   20%  { opacity: 0; transform: translate(-360px, 360px) rotate(135deg); }
   100% { opacity: 0; transform: translate(-360px, 360px) rotate(135deg); }
+}
+
+/* ==========================================================================
+   Огонь: заголовки, рамки картинок и искры
+   ========================================================================== */
+html[data-style='fire'] .anketa__body h2 {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: clamp(1.15rem, 1vw + .95rem, 1.45rem);
+  color: var(--accent);
+  padding-bottom: .5rem;
+  background-image: linear-gradient(90deg, var(--accent-2), var(--accent), transparent);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 5rem 3px;
+}
+html[data-style='fire'] .anketa__body h2 .h2-text { position: relative; z-index: 1; }
+
+/* Рамки картинок: тёплый контур + свечение, тёплый тон на снимках */
+html[data-style='fire'] .hero__art,
+html[data-style='fire'] .split__art,
+html[data-style='fire'] .fig__inner {
+  padding: 5px;
+  background: linear-gradient(160deg, var(--panel), transparent);
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  box-shadow: 0 10px 30px var(--ink-shadow), 0 0 20px rgba(255,122,47,.22);
+}
+html[data-style='fire'] .art img { border-radius: 3px; filter: sepia(.28) saturate(1.35) contrast(1.05) hue-rotate(-12deg); }
+
+/* Искры/угли (только шапка и заголовки) */
+.embers { display: none; }
+html[data-style='fire'] .embers {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-style='fire'] .embers span {
+  position: absolute;
+  bottom: -8px;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #fff8e0 0%, var(--accent-2) 42%, var(--accent) 76%, transparent 100%);
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--accent) 75%, transparent);
+  opacity: 0;
+  animation-name: emberRise;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+html[data-style='fire'] .hero,
+html[data-style='fire'] .headnav,
+html[data-style='fire'] .anketa { position: relative; z-index: 1; }
+html[data-style='fire'] .hero__info,
+html[data-style='fire'] .hero__art { position: relative; z-index: 1; }
+@keyframes emberRise {
+  0%   { bottom: -8px; opacity: 0; transform: translateX(0) scale(.5); }
+  8%   { opacity: .95; }
+  22%  { opacity: .65; }
+  34%  { transform: translateX(var(--drift, 10px)) scale(1); }
+  46%  { opacity: .9; }
+  58%  { opacity: .45; transform: translateX(calc(var(--drift, 10px) * -.45)) scale(.92); }
+  74%  { opacity: 0; transform: translateX(calc(var(--drift, 10px) * .25)) scale(.78); }
+  100% { bottom: var(--rise, 64%); opacity: 0; }
 }
 
 /* --- Снаряжение (ряд: имя, описание, картинка) --------------------------- */

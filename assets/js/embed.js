@@ -6,8 +6,8 @@
  *
  * Входящие (родитель → фрейм):
  *   { source:'host', type:'theme', value:'dark'|'light' }
- *   { source:'host', type:'style', value:'scroll'|'ink'|'sea'|'abstract'|'zamorie'|'astro' }
- *   { source:'host', type:'init', theme:'dark'|'light', style:'scroll'|'ink'|'sea'|'abstract'|'zamorie'|'astro' }
+ *   { source:'host', type:'style', value:'scroll'|'ink'|'sea'|'abstract'|'zamorie'|'astro'|'fire' }
+ *   { source:'host', type:'init', theme:'dark'|'light', style:'scroll'|'ink'|'sea'|'abstract'|'zamorie'|'astro'|'fire' }
  */
 (function () {
   'use strict';
@@ -15,7 +15,7 @@
   var root = document.documentElement;
   var STYLE_KEY = 'anketa-style';
   var THEME_KEY = 'anketa-theme';
-  var STYLES = ['scroll', 'ink', 'sea', 'abstract', 'zamorie', 'astro'];
+  var STYLES = ['scroll', 'ink', 'sea', 'abstract', 'zamorie', 'astro', 'fire'];
 
   /* --- высота ------------------------------------------------------------- */
   function sendHeight() {
@@ -204,6 +204,33 @@
       hero.appendChild(s);
     }
   })();
+
+  /* --- Огонь: искры/угли -------------------------------------------------- */
+  function emberLayer(parent, count) {
+    if (!parent) return;
+    var box = document.createElement('div');
+    box.className = 'embers';
+    box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < count; i++) {
+      var s = document.createElement('span');
+      var big = Math.random() < .18;
+      var size = big ? (3 + Math.random() * 2) : (1.2 + Math.random() * 1.6);
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.width = size.toFixed(1) + 'px';
+      s.style.height = size.toFixed(1) + 'px';
+      s.style.setProperty('--rise', (48 + Math.random() * 36).toFixed(0) + '%');
+      s.style.setProperty('--drift', (Math.random() * 30 - 15).toFixed(0) + 'px');
+      var dur = 4 + Math.random() * 5;
+      s.style.animationDuration = dur.toFixed(1) + 's';
+      s.style.animationDelay = (-Math.random() * dur * 2).toFixed(1) + 's';
+      box.appendChild(s);
+    }
+    parent.appendChild(box);
+  }
+  emberLayer(document.querySelector('.hero'), 26);
+  Array.prototype.forEach.call(document.querySelectorAll('.anketa__body h2'), function (h) {
+    emberLayer(h, 8);
+  });
 
   /* --- Заморье: корабли --------------------------------------------------- */
   (function makeHarbor() {
