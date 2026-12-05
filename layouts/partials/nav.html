@@ -1,0 +1,10 @@
+<div class="headnav">
+  {{- with .Params.quote }}
+  <p class="headnav__quote">"{{ . }}"</p>
+  {{- end }}
+  {{- with .Params.nav }}
+  <nav class="toc" aria-label="Разделы">
+    {{- range . }}<a href="{{ .href }}">{{ .title }}</a>{{ end }}
+  </nav>
+  {{- end }}
+</div>

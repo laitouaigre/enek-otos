@@ -1,0 +1,19 @@
+{{- /* gear — список снаряжения из фронтматтера page.params.gear.
+     Поля элемента: name, img (файл в assets/images), desc.
+     Ряд: ИМЯ — ОПИСАНИЕ — КАРТИНКА. */ -}}
+{{- $gear := .Page.Params.gear -}}
+{{- with $gear }}
+<ul class="gear">
+  {{- range . }}
+  {{- $name := .name | default "" -}}
+  {{- $img := .img | default "" -}}
+  <li class="gear__item">
+    <p class="gear__name">{{ $name }}</p>
+    {{- with .desc }}<p class="gear__desc">{{ . }}</p>{{ end }}
+    {{- with $img }}
+    <div class="gear__img">{{ partial "image.html" (dict "src" . "alt" $name "sizes" "80px" "widths" (slice 80 160)) }}</div>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>
+{{- end }}
