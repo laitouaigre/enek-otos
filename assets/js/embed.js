@@ -238,13 +238,17 @@
   function typingSteps(full, withTypo) {
     var steps = [], i;
     if (withTypo && full.length > 3) {
-      var typo = full.slice(0, -2) + full.slice(-1);   // «Энек Отос» -> «Энек Отс»
+      // Печатаем имя с «осечкой» в концовке, стираем её и дописываем верную.
+      // «Энек Оцеа»: печатается «Энек Отсос» -> стирается «тсос» -> дописывается «цеа».
+      var rightTail = 'цеа';               // правильная концовка
+      var wrongTail = 'тсос';              // осечка (по привычке к прежнему имени)
+      var head = full.slice(0, full.length - rightTail.length);   // «Энек О»
+      var typo = head + wrongTail;         // «Энек Отсос»
       for (i = 0; i < typo.length; i++) steps.push({ t: 'type', c: typo[i] });
       steps.push({ t: 'pause', ms: 650 });
-      steps.push({ t: 'del' });
+      for (i = 0; i < wrongTail.length; i++) steps.push({ t: 'del' });
       steps.push({ t: 'pause', ms: 350 });
-      var tail = full.slice(-2);
-      for (i = 0; i < tail.length; i++) steps.push({ t: 'type', c: tail[i] });
+      for (i = 0; i < rightTail.length; i++) steps.push({ t: 'type', c: rightTail[i] });
     } else {
       for (i = 0; i < full.length; i++) steps.push({ t: 'type', c: full[i] });
     }

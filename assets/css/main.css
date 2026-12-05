@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Энек Отос — пять оформлений: Свиток (scroll), Тушь (ink), Море (sea),
+   Энек Оцеа — пять оформлений: Свиток (scroll), Тушь (ink), Море (sea),
    Абстракт (abstract), Заморье (zamorie). Плюс светлая/тёмная тема.
    Переключается через html[data-style][data-theme].
    ========================================================================== */
@@ -813,25 +813,25 @@ html[data-style='zamorie'] .anketa__body h2 .h2-text { position: relative; z-ind
 .harbor-ship-lines { background: var(--text); opacity: .16; }
 .harbor-ship-cloth {
   background: #16333c; opacity: .42;
-  -webkit-mask-image: url('/harbor/ship-pearl-sails.svg?v=3');
-  mask-image: url('/harbor/ship-pearl-sails.svg?v=3');
+  -webkit-mask-image: var(--harbor-pearl-sails);
+  mask-image: var(--harbor-pearl-sails);
 }
-.harbor-ship--galleon .harbor-ship-fill { -webkit-mask-image: url('/harbor/ship-galleon-fill.svg?v=10'); mask-image: url('/harbor/ship-galleon-fill.svg?v=10'); }
-.harbor-ship--galleon .harbor-ship-lines { -webkit-mask-image: url('/harbor/ship-galleon.svg?v=10'); mask-image: url('/harbor/ship-galleon.svg?v=10'); }
-.harbor-ship--sloop .harbor-ship-fill { -webkit-mask-image: url('/harbor/ship-sloop-fill.svg?v=10'); mask-image: url('/harbor/ship-sloop-fill.svg?v=10'); }
-.harbor-ship--sloop .harbor-ship-lines { -webkit-mask-image: url('/harbor/ship-sloop.svg?v=10'); mask-image: url('/harbor/ship-sloop.svg?v=10'); }
-.harbor-ship--caravel .harbor-ship-fill { -webkit-mask-image: url('/harbor/ship-caravel-fill.svg?v=10'); mask-image: url('/harbor/ship-caravel-fill.svg?v=10'); }
-.harbor-ship--caravel .harbor-ship-lines { -webkit-mask-image: url('/harbor/ship-caravel.svg?v=10'); mask-image: url('/harbor/ship-caravel.svg?v=10'); }
-.harbor-ship--merry .harbor-ship-fill { -webkit-mask-image: url('/harbor/ship-merry-fill.svg?v=10'); mask-image: url('/harbor/ship-merry-fill.svg?v=10'); }
-.harbor-ship--merry .harbor-ship-lines { -webkit-mask-image: url('/harbor/ship-merry.svg?v=10'); mask-image: url('/harbor/ship-merry.svg?v=10'); }
-.harbor-ship--pearl .harbor-ship-fill { -webkit-mask-image: url('/harbor/ship-pearl-fill.svg?v=10'); mask-image: url('/harbor/ship-pearl-fill.svg?v=10'); }
-.harbor-ship--pearl .harbor-ship-lines { -webkit-mask-image: url('/harbor/ship-pearl.svg?v=10'); mask-image: url('/harbor/ship-pearl.svg?v=10'); }
-.harbor-ship--dutchman .harbor-ship-fill { -webkit-mask-image: url('/harbor/ship-dutchman-fill.svg?v=10'); mask-image: url('/harbor/ship-dutchman-fill.svg?v=10'); }
-.harbor-ship--dutchman .harbor-ship-lines { -webkit-mask-image: url('/harbor/ship-dutchman.svg?v=10'); mask-image: url('/harbor/ship-dutchman.svg?v=10'); }
-.harbor-ship--drakkar .harbor-ship-fill { -webkit-mask-image: url('/harbor/ship-drakkar-fill.svg?v=10'); mask-image: url('/harbor/ship-drakkar-fill.svg?v=10'); }
-.harbor-ship--drakkar .harbor-ship-lines { -webkit-mask-image: url('/harbor/ship-drakkar.svg?v=10'); mask-image: url('/harbor/ship-drakkar.svg?v=10'); }
-.harbor-ship--junk .harbor-ship-fill { -webkit-mask-image: url('/harbor/ship-junk-fill.svg?v=10'); mask-image: url('/harbor/ship-junk-fill.svg?v=10'); }
-.harbor-ship--junk .harbor-ship-lines { -webkit-mask-image: url('/harbor/ship-junk.svg?v=10'); mask-image: url('/harbor/ship-junk.svg?v=10'); }
+.harbor-ship--galleon .harbor-ship-fill { -webkit-mask-image: var(--harbor-galleon-fill); mask-image: var(--harbor-galleon-fill); }
+.harbor-ship--galleon .harbor-ship-lines { -webkit-mask-image: var(--harbor-galleon-lines); mask-image: var(--harbor-galleon-lines); }
+.harbor-ship--sloop .harbor-ship-fill { -webkit-mask-image: var(--harbor-sloop-fill); mask-image: var(--harbor-sloop-fill); }
+.harbor-ship--sloop .harbor-ship-lines { -webkit-mask-image: var(--harbor-sloop-lines); mask-image: var(--harbor-sloop-lines); }
+.harbor-ship--caravel .harbor-ship-fill { -webkit-mask-image: var(--harbor-caravel-fill); mask-image: var(--harbor-caravel-fill); }
+.harbor-ship--caravel .harbor-ship-lines { -webkit-mask-image: var(--harbor-caravel-lines); mask-image: var(--harbor-caravel-lines); }
+.harbor-ship--merry .harbor-ship-fill { -webkit-mask-image: var(--harbor-merry-fill); mask-image: var(--harbor-merry-fill); }
+.harbor-ship--merry .harbor-ship-lines { -webkit-mask-image: var(--harbor-merry-lines); mask-image: var(--harbor-merry-lines); }
+.harbor-ship--pearl .harbor-ship-fill { -webkit-mask-image: var(--harbor-pearl-fill); mask-image: var(--harbor-pearl-fill); }
+.harbor-ship--pearl .harbor-ship-lines { -webkit-mask-image: var(--harbor-pearl-lines); mask-image: var(--harbor-pearl-lines); }
+.harbor-ship--dutchman .harbor-ship-fill { -webkit-mask-image: var(--harbor-dutchman-fill); mask-image: var(--harbor-dutchman-fill); }
+.harbor-ship--dutchman .harbor-ship-lines { -webkit-mask-image: var(--harbor-dutchman-lines); mask-image: var(--harbor-dutchman-lines); }
+.harbor-ship--drakkar .harbor-ship-fill { -webkit-mask-image: var(--harbor-drakkar-fill); mask-image: var(--harbor-drakkar-fill); }
+.harbor-ship--drakkar .harbor-ship-lines { -webkit-mask-image: var(--harbor-drakkar-lines); mask-image: var(--harbor-drakkar-lines); }
+.harbor-ship--junk .harbor-ship-fill { -webkit-mask-image: var(--harbor-junk-fill); mask-image: var(--harbor-junk-fill); }
+.harbor-ship--junk .harbor-ship-lines { -webkit-mask-image: var(--harbor-junk-lines); mask-image: var(--harbor-junk-lines); }
 @keyframes harbor-ship-left { from { left: -140px; } to { left: 100%; } }
 @keyframes harbor-ship-right { from { left: 100%; } to { left: -140px; } }
 @keyframes harbor-ship-bob { from { translate: 0 -2px; rotate: -3deg; } to { translate: 0 2px; rotate: 3deg; } }

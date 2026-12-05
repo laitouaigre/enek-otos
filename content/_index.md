@@ -1,7 +1,7 @@
 ---
-title: "Энек Отос"
-name: "Энек Отос"
-heroAlt: "Энек Отос"
+title: "Энек Оцеа"
+name: "Энек Оцеа"
+heroAlt: "Энек Оцеа"
 quote: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
 
 stats:

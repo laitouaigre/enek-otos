@@ -1,6 +1,6 @@
 baseURL = "/"
 defaultContentLanguage = "ru"
-title = "Энек Отос"
+title = "Энек Оцеа"
 
 # Анкета — одна страница. Отключаем всё лишнее.
 disableKinds = ["taxonomy", "term", "sitemap", "robotsTXT", "RSS", "404", "section"]

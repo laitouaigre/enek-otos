@@ -16,3 +16,24 @@
 
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 <style>:root{--paper-tex:url('{{ $paper.RelPermalink }}');--paper-tex-dark:url('{{ $paperDark.RelPermalink }}');}</style>
+{{- /* Маски кораблей из static/harbor: пути строим через relURL, чтобы работали
+     при любом baseURL (локально «/», на GitHub Pages — «/enek-otos/»). */ -}}
+<style>:root{
+--harbor-pearl-sails:url('{{ "harbor/ship-pearl-sails.svg" | relURL }}?v=3');
+--harbor-galleon-fill:url('{{ "harbor/ship-galleon-fill.svg" | relURL }}?v=10');
+--harbor-galleon-lines:url('{{ "harbor/ship-galleon.svg" | relURL }}?v=10');
+--harbor-sloop-fill:url('{{ "harbor/ship-sloop-fill.svg" | relURL }}?v=10');
+--harbor-sloop-lines:url('{{ "harbor/ship-sloop.svg" | relURL }}?v=10');
+--harbor-caravel-fill:url('{{ "harbor/ship-caravel-fill.svg" | relURL }}?v=10');
+--harbor-caravel-lines:url('{{ "harbor/ship-caravel.svg" | relURL }}?v=10');
+--harbor-merry-fill:url('{{ "harbor/ship-merry-fill.svg" | relURL }}?v=10');
+--harbor-merry-lines:url('{{ "harbor/ship-merry.svg" | relURL }}?v=10');
+--harbor-pearl-fill:url('{{ "harbor/ship-pearl-fill.svg" | relURL }}?v=10');
+--harbor-pearl-lines:url('{{ "harbor/ship-pearl.svg" | relURL }}?v=10');
+--harbor-dutchman-fill:url('{{ "harbor/ship-dutchman-fill.svg" | relURL }}?v=10');
+--harbor-dutchman-lines:url('{{ "harbor/ship-dutchman.svg" | relURL }}?v=10');
+--harbor-drakkar-fill:url('{{ "harbor/ship-drakkar-fill.svg" | relURL }}?v=10');
+--harbor-drakkar-lines:url('{{ "harbor/ship-drakkar.svg" | relURL }}?v=10');
+--harbor-junk-fill:url('{{ "harbor/ship-junk-fill.svg" | relURL }}?v=10');
+--harbor-junk-lines:url('{{ "harbor/ship-junk.svg" | relURL }}?v=10');
+}</style>
