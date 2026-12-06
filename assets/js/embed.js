@@ -14,8 +14,7 @@
 
   var root = document.documentElement;
   var STYLE_KEY = 'anketa-style';
-  var THEME_KEY = 'anketa-theme';
-  var STYLES = ['scroll', 'ink', 'sea', 'abstract', 'zamorie', 'astro', 'fire', 'code'];
+  var STYLES = ['zamorie', 'ink'];
 
   /* --- высота ------------------------------------------------------------- */
   function sendHeight() {
@@ -51,86 +50,6 @@
       function () { clearTimeout(timer); reveal(true); });
   })();
 
-  /* --- Абстракт: сеть плавающих точек ------------------------------------- */
-  function setupNetwork(canvas, minCount) {
-    var ctx = canvas.getContext && canvas.getContext('2d');
-    if (!ctx) return { start: function () {}, stop: function () {} };
-    var dots = [], raf = 0, running = false;
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var w = canvas.clientWidth || canvas.offsetWidth;
-      var h = canvas.clientHeight || canvas.offsetHeight;
-      canvas.width = Math.max(1, Math.round(w * dpr));
-      canvas.height = Math.max(1, Math.round(h * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.max(minCount || 12, Math.min(52, Math.round(w * h / 13000)));
-      dots = [];
-      for (var i = 0; i < count; i++) {
-        dots.push({
-          x: Math.random() * w, y: Math.random() * h,
-          vx: (Math.random() - .5) * .16, vy: (Math.random() - .5) * .16,
-          r: 1.2 + Math.random() * 2.2
-        });
-      }
-    }
-    function frame() {
-      if (!running) return;
-      var w = canvas.clientWidth, h = canvas.clientHeight;
-      ctx.clearRect(0, 0, w, h);
-      var c = getComputedStyle(root).getPropertyValue('--accent').trim() || '#0e9b84';
-      for (var i = 0; i < dots.length; i++) {
-        var a = dots[i];
-        for (var j = i + 1; j < dots.length; j++) {
-          var b = dots[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 130) {
-            ctx.globalAlpha = (1 - d / 130) * .3;
-            ctx.strokeStyle = c; ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          }
-        }
-      }
-      ctx.globalAlpha = .6; ctx.fillStyle = c;
-      for (var k = 0; k < dots.length; k++) {
-        var p = dots[k];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < p.r || p.x > w - p.r) { p.vx *= -1; p.x = Math.max(p.r, Math.min(w - p.r, p.x)); }
-        if (p.y < p.r || p.y > h - p.r) { p.vy *= -1; p.y = Math.max(p.r, Math.min(h - p.r, p.y)); }
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(frame);
-    }
-    return {
-      start: function () { if (running) return; running = true; resize(); frame(); },
-      stop: function () { running = false; cancelAnimationFrame(raf); }
-    };
-  }
-  var networks = [];
-  function addNetCanvas(parent, minCount) {
-    if (!parent) return;
-    var cv = document.createElement('canvas');
-    cv.className = 'geo-canvas';
-    cv.setAttribute('aria-hidden', 'true');
-    parent.appendChild(cv);
-    networks.push(setupNetwork(cv, minCount));
-  }
-  /* сети точек: шапка и каждый заголовок */
-  addNetCanvas(document.querySelector('.hero'));
-  Array.prototype.forEach.call(document.querySelectorAll('.anketa__body h2'), function (h) {
-    var span = document.createElement('span');
-    span.className = 'h2-text';
-    while (h.firstChild) span.appendChild(h.firstChild);
-    h.appendChild(span);
-    addNetCanvas(h, 5);
-  });
-  function syncNetworks() {
-    var on = root.getAttribute('data-style') === 'abstract';
-    networks.forEach(function (n) { on ? n.start() : n.stop(); });
-  }
-  window.addEventListener('resize', function () {
-    if (root.getAttribute('data-style') === 'abstract') networks.forEach(function (n) { n.stop(); n.start(); });
-  });
-
   /* --- Секции: оборачиваем h2 + содержимое в .panel ----------------------- */
   function wrapSections() {
     var body = document.querySelector('.anketa__body');
@@ -156,101 +75,6 @@
     }
   }
   wrapSections();
-
-  /* --- Море: пузырьки воздуха --------------------------------------------- */
-  function makeBubbles(box, count, minDur, maxDur, minSize, maxSize) {
-    if (!box) return;
-    for (var i = 0; i < count; i++) {
-      var b = document.createElement('span');
-      var size = minSize + Math.random() * (maxSize - minSize);
-      b.style.left = (Math.random() * 100) + '%';
-      b.style.width = size.toFixed(1) + 'px';
-      b.style.height = size.toFixed(1) + 'px';
-      var dur = minDur + Math.random() * (maxDur - minDur);
-      b.style.animationDuration = dur.toFixed(1) + 's';
-      b.style.animationDelay = (-Math.random() * dur).toFixed(1) + 's';
-      box.appendChild(b);
-    }
-  }
-  function bubbleLayer(parent, count, minDur, maxDur, minSize, maxSize) {
-    if (!parent) return;
-    var box = document.createElement('div');
-    box.className = 'bubbles';
-    box.setAttribute('aria-hidden', 'true');
-    parent.appendChild(box);
-    makeBubbles(box, count, minDur, maxDur, minSize, maxSize);
-  }
-  bubbleLayer(document.querySelector('.hero'), 52, 30, 55, 5, 18);
-  Array.prototype.forEach.call(document.querySelectorAll('.anketa__body h2'), function (h) {
-    bubbleLayer(h, 18, 4, 8, 4, 11);
-  });
-
-  /* --- Звездочёт: мерцающие звёзды ---------------------------------------- */
-  function starLayer(parent, count) {
-    if (!parent) return;
-    var box = document.createElement('div');
-    box.className = 'stars';
-    box.setAttribute('aria-hidden', 'true');
-    for (var i = 0; i < count; i++) {
-      var s = document.createElement('span');
-      var size = 1 + Math.random() * 2.2;
-      s.style.left = (Math.random() * 100) + '%';
-      s.style.top = (Math.random() * 100) + '%';
-      s.style.width = size.toFixed(1) + 'px';
-      s.style.height = size.toFixed(1) + 'px';
-      s.style.animationDuration = (2.4 + Math.random() * 3.6).toFixed(2) + 's';
-      s.style.animationDelay = (-Math.random() * 6).toFixed(2) + 's';
-      box.appendChild(s);
-    }
-    parent.appendChild(box);
-  }
-  starLayer(document.querySelector('.hero'), 46);
-  Array.prototype.forEach.call(document.querySelectorAll('.anketa__body h2'), function (h) {
-    starLayer(h, 14);
-  });
-
-  /* падающая звезда — редко, только в шапке */
-  (function shootingStars() {
-    var hero = document.querySelector('.hero');
-    if (!hero) return;
-    for (var i = 0; i < 2; i++) {
-      var s = document.createElement('span');
-      s.className = 'shooting-star';
-      s.setAttribute('aria-hidden', 'true');
-      s.style.top = (4 + Math.random() * 26).toFixed(1) + '%';
-      s.style.left = (48 + Math.random() * 42).toFixed(1) + '%';
-      s.style.animationDuration = (16 + Math.random() * 14).toFixed(1) + 's';
-      s.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
-      hero.appendChild(s);
-    }
-  })();
-
-  /* --- Огонь: искры/угли -------------------------------------------------- */
-  function emberLayer(parent, count) {
-    if (!parent) return;
-    var box = document.createElement('div');
-    box.className = 'embers';
-    box.setAttribute('aria-hidden', 'true');
-    for (var i = 0; i < count; i++) {
-      var s = document.createElement('span');
-      var big = Math.random() < .18;
-      var size = big ? (3 + Math.random() * 2) : (1.2 + Math.random() * 1.6);
-      s.style.left = (Math.random() * 100) + '%';
-      s.style.width = size.toFixed(1) + 'px';
-      s.style.height = size.toFixed(1) + 'px';
-      s.style.setProperty('--rise', (48 + Math.random() * 36).toFixed(0) + '%');
-      s.style.setProperty('--drift', (Math.random() * 30 - 15).toFixed(0) + 'px');
-      var dur = 4 + Math.random() * 5;
-      s.style.animationDuration = dur.toFixed(1) + 's';
-      s.style.animationDelay = (-Math.random() * dur * 2).toFixed(1) + 's';
-      box.appendChild(s);
-    }
-    parent.appendChild(box);
-  }
-  emberLayer(document.querySelector('.hero'), 26);
-  Array.prototype.forEach.call(document.querySelectorAll('.anketa__body h2'), function (h) {
-    emberLayer(h, 8);
-  });
 
   /* --- Заморье: корабли --------------------------------------------------- */
   (function makeHarbor() {
@@ -358,12 +182,40 @@
     });
   }
 
-  function setTheme(t, persist) {
+  /* --- тема: как у Ехидны (родитель → система) ----------------------------- */
+  /* Тема берётся из родительского документа (если доступен — same-origin),
+     иначе из системной. Ручная смена дебажной кнопкой отключает авто-режим. */
+  var themeManual = false;
+
+  function detectTheme() {
+    try {
+      var p = window.parent;
+      if (p && p !== window && p.document) {
+        var d = p.document.documentElement, b = p.document.body;
+        var sig = [
+          d.getAttribute('data-theme'), d.className, b && b.className,
+          d.getAttribute('data-color-mode'), d.getAttribute('data-theme-mode'),
+          d.getAttribute('data-bs-theme')
+        ].join(' ');
+        if (/(^|\s)(dark|night|тёмн|theme-dark|dark-mode|color-dark|dim)(\s|$)/i.test(sig)) return 'dark';
+        if (/(^|\s)(light|day|светл|theme-light|light-mode|color-light)(\s|$)/i.test(sig)) return 'light';
+      }
+    } catch (e) {}
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+    return 'light';
+  }
+
+  function applyTheme(t) {
     if (t !== 'dark' && t !== 'light') return;
+    if (root.getAttribute('data-theme') === t) return;
     root.setAttribute('data-theme', t);
-    if (persist !== false) { try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
     syncHud();
     scheduleHeight();
+  }
+
+  function setTheme(t, manual) {
+    if (manual) themeManual = true;
+    applyTheme(t);
   }
 
   function setStyle(s) {
@@ -371,24 +223,26 @@
     root.setAttribute('data-style', s);
     try { localStorage.setItem(STYLE_KEY, s); } catch (e) {}
     syncHud();
-    syncNetworks();
     if (s === 'ink') runInkTyping(); else stopTyping();
     scheduleHeight();
   }
 
-  /* начальная тема: сохранённая, иначе системная */
-  var savedTheme = null, savedStyle = null;
-  try { savedTheme = localStorage.getItem(THEME_KEY); savedStyle = localStorage.getItem(STYLE_KEY); } catch (e) {}
-  if (savedTheme) {
-    setTheme(savedTheme, false);
-  } else {
-    var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-    setTheme(mq && mq.matches ? 'dark' : 'light', false);
-  }
+  /* начальная тема: как у Ехидны */
+  var savedStyle = null;
+  try { savedStyle = localStorage.getItem(STYLE_KEY); } catch (e) {}
+  applyTheme(detectTheme());
   if (savedStyle) setStyle(savedStyle);
   syncHud();
-  syncNetworks();
   if (root.getAttribute('data-style') === 'ink') runInkTyping();
+
+  /* следим за системной темой и (если доступен) родителем — опросом */
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var mqCb = function () { if (!themeManual) applyTheme(detectTheme()); };
+    if (mq.addEventListener) mq.addEventListener('change', mqCb);
+    else if (mq.addListener) mq.addListener(mqCb);
+  }
+  setInterval(function () { if (!themeManual) applyTheme(detectTheme()); }, 1500);
 
   /* --- HUD ---------------------------------------------------------------- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-style-btn]'), function (b) {
@@ -397,17 +251,28 @@
   var themeBtn = document.querySelector('[data-theme-toggle]');
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
-      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
     });
   }
 
-  /* --- сообщения от родителя ---------------------------------------------- */
+  /* --- сообщения ---------------------------------------------------------- */
   window.addEventListener('message', function (event) {
     var d = event.data;
-    if (!d || d.source !== 'host') return;
-    if (d.type === 'theme') setTheme(d.value, false);
+    /* как у Ехидны: строка 'dark'/'light' либо {type:'theme', theme|value} */
+    if (typeof d === 'string') {
+      if (/dark|light/i.test(d)) applyTheme(/dark/i.test(d) ? 'dark' : 'light');
+      return;
+    }
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'theme') {
+      var v = (typeof d.theme === 'string') ? d.theme : d.value;
+      if (typeof v === 'string' && /dark|light/i.test(v)) applyTheme(/dark/i.test(v) ? 'dark' : 'light');
+      return;
+    }
+    /* протокол хоста */
+    if (d.source !== 'host') return;
     if (d.type === 'style') setStyle(d.value);
-    if (d.type === 'init') { setTheme(d.theme, false); if (d.style) setStyle(d.style); }
+    if (d.type === 'init') { applyTheme(d.theme); if (d.style) setStyle(d.style); }
   });
 
   try { parent.postMessage({ source: 'anketa', type: 'ready' }, '*'); } catch (e) {}
@@ -465,4 +330,52 @@
   });
 
   scheduleHeight();
+})();
+
+/* ==========================================================================
+   Режим чтения (data-read): accordion. Каркас — dossier.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var mode = root.getAttribute('data-read');
+  if (mode !== 'accordion') return;
+
+  function ping() { window.dispatchEvent(new Event('resize')); }
+  function panels() {
+    return Array.prototype.slice.call(document.querySelectorAll('.anketa__body .panel'));
+  }
+
+  /* --- Аккордеон --- */
+  function setupAccordion() {
+    panels().forEach(function (panel) {
+      var h2 = panel.querySelector('h2');
+      if (!h2) return;
+      var body = document.createElement('div');
+      body.className = 'panel__body';
+      var clip = document.createElement('div');
+      clip.className = 'panel__clip';
+      Array.prototype.slice.call(panel.children).forEach(function (n) {
+        if (n !== h2) clip.appendChild(n);
+      });
+      body.appendChild(clip);
+      panel.appendChild(body);
+
+      h2.setAttribute('role', 'button');
+      h2.setAttribute('tabindex', '0');
+      h2.setAttribute('aria-expanded', 'false');
+
+      function toggle() {
+        var open = panel.classList.toggle('is-open');
+        h2.setAttribute('aria-expanded', open ? 'true' : 'false');
+        ping();
+      }
+      h2.addEventListener('click', toggle);
+      h2.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+    });
+  }
+
+  setupAccordion();
 })();

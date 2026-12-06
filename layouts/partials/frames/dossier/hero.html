@@ -1,0 +1,22 @@
+{{- /* Каркас «Досье»: карточка-паспорт. Цитата — сверху справа. */ -}}
+{{- $name := .Params.name | default .Title -}}
+<header class="hero hero--dossier">
+  {{- with .Params.quote }}
+  <p class="dossier__quote">"{{ . }}"</p>
+  {{- end }}
+  <div class="dossier">
+    <div class="dossier__photo">
+      {{- partial "art.html" (dict "slot" "hero" "alt" (.Params.heroAlt | default $name) "loading" "eager" "sizes" "min(320px, 40vw)") -}}
+    </div>
+    <div class="dossier__body">
+      <h1 class="dossier__name hero__name">{{ $name }}</h1>
+      {{- with .Params.stats }}
+      <dl class="dossier__fields">
+        {{- range . }}
+        <div class="dossier__row"><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>
+        {{- end }}
+      </dl>
+      {{- end }}
+    </div>
+  </div>
+</header>
