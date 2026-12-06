@@ -6,8 +6,8 @@
  *
  * Входящие (родитель → фрейм):
  *   { source:'host', type:'theme', value:'dark'|'light' }
- *   { source:'host', type:'style', value:'scroll'|'ink'|'sea'|'abstract'|'zamorie'|'astro'|'fire' }
- *   { source:'host', type:'init', theme:'dark'|'light', style:'scroll'|'ink'|'sea'|'abstract'|'zamorie'|'astro'|'fire' }
+ *   { source:'host', type:'style', value:'scroll'|'ink'|'sea'|'abstract'|'zamorie'|'astro'|'fire'|'code' }
+ *   { source:'host', type:'init', theme:'dark'|'light', style:'scroll'|'ink'|'sea'|'abstract'|'zamorie'|'astro'|'fire'|'code' }
  */
 (function () {
   'use strict';
@@ -15,7 +15,7 @@
   var root = document.documentElement;
   var STYLE_KEY = 'anketa-style';
   var THEME_KEY = 'anketa-theme';
-  var STYLES = ['scroll', 'ink', 'sea', 'abstract', 'zamorie', 'astro', 'fire'];
+  var STYLES = ['scroll', 'ink', 'sea', 'abstract', 'zamorie', 'astro', 'fire', 'code'];
 
   /* --- высота ------------------------------------------------------------- */
   function sendHeight() {
