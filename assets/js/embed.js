@@ -1,34 +1,82 @@
-/* embed.js — мост с родительской страницей + переключатели темы и стиля.
- *
- * Исходящие (фрейм → родитель):
- *   { source:'anketa', type:'ready' }
- *   { source:'anketa', type:'resize', height:<px> }
- *
- * Входящие (родитель → фрейм):
- *   { source:'host', type:'theme', value:'dark'|'light' }
- *   { source:'host', type:'style', value:'scroll'|'ink'|'sea'|'abstract'|'zamorie'|'astro'|'fire'|'code' }
- *   { source:'host', type:'init', theme:'dark'|'light', style:'scroll'|'ink'|'sea'|'abstract'|'zamorie'|'astro'|'fire'|'code' }
- */
+/* Встраивание «Туши»: тема родителя и размер содержимого. */
 (function () {
   'use strict';
 
-  var root = document.documentElement;
-  var STYLE_KEY = 'anketa-style';
-  var STYLES = ['zamorie', 'ink'];
-
-  /* --- высота ------------------------------------------------------------- */
-  function sendHeight() {
-    var doc = document.documentElement, body = document.body;
-    var h = Math.max(doc.scrollHeight, doc.offsetHeight,
-      body ? body.scrollHeight : 0, body ? body.offsetHeight : 0);
-    try { parent.postMessage({ source: 'anketa', type: 'resize', height: Math.ceil(h) }, '*'); } catch (e) {}
-  }
-  var scheduled = false;
+  const root = document.documentElement;
+  const embedded = window.parent !== window;
+  if (embedded) root.setAttribute('data-embedded', '');
+  const page = document.querySelector('.page');
+  let scheduled = false;
   function scheduleHeight() {
-    if (scheduled) return;
+    if (!embedded || scheduled) return;
     scheduled = true;
-    requestAnimationFrame(function () { scheduled = false; sendHeight(); });
+    requestAnimationFrame(() => {
+      scheduled = false;
+      // Высота документа ограничена снизу высотой iframe и не даёт его свернуть.
+      const height = Math.ceil(page.getBoundingClientRect().height);
+      try {
+        const frame = window.frameElement;
+        if (frame) {
+          frame.style.setProperty('height', height + 'px', 'important');
+          frame.setAttribute('height', height);
+        }
+      } catch (error) { /* Между доменами используется сообщение ниже. */ }
+      parent.postMessage({ type: 'anketa-height', height, src: location.href }, '*');
+    });
   }
+
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const preview = !embedded && new URLSearchParams(location.search).get('theme');
+  let hostTheme;
+  function validTheme(value) {
+    return value === 'light' || value === 'dark';
+  }
+  function syncTheme() {
+    const theme = hostTheme || (validTheme(preview) ? preview : system.matches ? 'dark' : 'light');
+    if (theme !== root.dataset.theme) {
+      root.dataset.theme = theme;
+      scheduleHeight();
+    }
+  }
+  system.addEventListener('change', syncTheme);
+  if (embedded) {
+    window.addEventListener('message', event => {
+      if (event.source !== parent) return;
+      const data = event.data;
+      const value = typeof data === 'string' ? data :
+        data && data.type === 'theme' && data.theme;
+      if (typeof value !== 'string' || !/dark|light/i.test(value)) return;
+      const theme = /dark/i.test(value) ? 'dark' : 'light';
+      hostTheme = theme;
+      syncTheme();
+    });
+    try {
+      const doc = parent.document;
+      function readTheme() {
+        for (const el of [doc.documentElement, doc.body]) {
+          if (!el) continue;
+          const value = el.dataset.theme || el.dataset.colorMode || el.dataset.themeMode || el.dataset.bsTheme;
+          if (validTheme(value)) return value;
+          if (el.matches('.dark,.night,.theme-dark,.dark-mode,.color-dark,.dim,.тёмн')) return 'dark';
+          if (el.matches('.light,.day,.theme-light,.light-mode,.color-light,.светл')) return 'light';
+        }
+      }
+      function followParent() {
+        hostTheme = readTheme();
+        syncTheme();
+      }
+      const observer = new MutationObserver(followParent);
+      for (const el of [doc.documentElement, doc.body]) {
+        if (el) observer.observe(el, {
+          attributeFilter: ['class', 'data-theme', 'data-color-mode', 'data-theme-mode', 'data-bs-theme']
+        });
+      }
+      followParent();
+    } catch (error) {
+      // Для другого домена доступны только сообщения и prefers-color-scheme.
+    }
+  }
+  syncTheme();
 
   /* --- шрифты: держим контент скрытым, пока не загрузятся (таймаут 3 с) --- */
   (function fontGate() {
@@ -50,332 +98,59 @@
       function () { clearTimeout(timer); reveal(true); });
   })();
 
-  /* --- Секции: оборачиваем h2 + содержимое в .panel ----------------------- */
-  function wrapSections() {
-    var body = document.querySelector('.anketa__body');
-    if (!body) return;
-    var nodes = Array.prototype.slice.call(body.children);
-    var i = 0;
-    while (i < nodes.length) {
-      var el = nodes[i];
-      if (el.tagName === 'H2') {
-        var group = [el];
-        var j = i + 1;
-        while (j < nodes.length && nodes[j].tagName !== 'H2' && !nodes[j].classList.contains('rule')) {
-          group.push(nodes[j]); j++;
-        }
-        var sec = document.createElement('section');
-        sec.className = 'panel';
-        body.insertBefore(sec, el);
-        group.forEach(function (n) { sec.appendChild(n); });
-        i = j;
-      } else {
-        i++;
-      }
-    }
-  }
-  wrapSections();
 
-  /* --- Заморье: корабли --------------------------------------------------- */
-  (function makeHarbor() {
-    function ship(c) {
-      var s = document.createElement('div');
-      s.className = 'harbor-ship harbor-ship--' + c.kind + ' harbor-ship--' + c.side;
-      s.style.top = c.top;
-      s.style.animationDuration = c.dur + 's';
-      s.style.animationDelay = c.delay + 's';
-      s.style.setProperty('--ship-scale', c.scale);
-      var bob = document.createElement('div');
-      bob.className = 'harbor-ship-bob';
-      bob.style.animationDuration = c.bob + 's';
-      bob.style.animationDelay = (-c.bob * c.scale) + 's';
-      var f = document.createElement('i'); f.className = 'harbor-ship-fill'; bob.appendChild(f);
-      if (c.kind === 'pearl') { var cl = document.createElement('i'); cl.className = 'harbor-ship-cloth'; bob.appendChild(cl); }
-      var l = document.createElement('i'); l.className = 'harbor-ship-lines'; bob.appendChild(l);
-      s.appendChild(bob);
-      return s;
+  // Постоянно раскрытые разделы: заголовки сохраняют семантику h2.
+  document.querySelectorAll('.anketa__body > h2').forEach(heading => {
+    const section = document.createElement('section');
+    section.className = 'panel';
+    const content = document.createElement('div');
+    content.className = 'panel__body';
+    while (heading.nextElementSibling && !heading.nextElementSibling.matches('h2, .rule')) {
+      content.append(heading.nextElementSibling);
     }
-    function layer(parent, config) {
-      if (!parent) return;
-      var box = document.createElement('div');
-      box.className = 'harbor-ships';
-      box.setAttribute('aria-hidden', 'true');
-      config.forEach(function (c) { box.appendChild(ship(c)); });
-      parent.appendChild(box);
-    }
-    layer(document.querySelector('.hero'), [
-      { kind: 'galleon', side: 'left', top: '16%', dur: 150, delay: -30, scale: 1, bob: 5 },
-      { kind: 'merry', side: 'right', top: '52%', dur: 120, delay: -60, scale: .85, bob: 4.6 },
-      { kind: 'drakkar', side: 'right', top: '84%', dur: 105, delay: -40, scale: .8, bob: 4 }
-    ]);
-    var shipKinds = ['galleon', 'merry', 'drakkar', 'caravel', 'pearl', 'junk'];
-    Array.prototype.forEach.call(document.querySelectorAll('.anketa__body h2'), function (h) {
-      var kind = shipKinds[Math.floor(Math.random() * shipKinds.length)];
-      var dur = 70 + Math.random() * 60;
-      layer(h, [{
-        kind: kind,
-        side: Math.random() < .5 ? 'left' : 'right',
-        top: '50%',
-        dur: dur,
-        delay: -Math.random() * dur,
-        scale: .8 + Math.random() * .35,
-        bob: 4 + Math.random() * 1.6
-      }]);
-    });
-  })();
+    heading.before(section);
+    section.append(heading, content);
+    const label = document.createElement('span');
+    label.className = 'panel__label';
+    label.append(...heading.childNodes);
+    heading.append(label);
+  });
 
-  /* --- Тушь: печать имени и заголовков ------------------------------------ */
-  var typingTimers = [];
-  function stopTyping() {
-    typingTimers.forEach(function (t) { clearTimeout(t); });
-    typingTimers = [];
-    Array.prototype.forEach.call(document.querySelectorAll('[data-type-full]'), function (el) {
-      el.textContent = el.getAttribute('data-type-full');
-      el.removeAttribute('data-typing');
-    });
-  }
-  function typewriter(el, steps, speed) {
-    el.setAttribute('data-typing', '');
-    var i = 0;
-    (function step() {
-      if (i >= steps.length) { el.removeAttribute('data-typing'); return; }
-      var st = steps[i++];
-      if (st.t === 'type') el.textContent += st.c;
-      else if (st.t === 'del') el.textContent = el.textContent.slice(0, -1);
-      else if (st.t === 'pause') { typingTimers.push(setTimeout(step, st.ms)); return; }
-      typingTimers.push(setTimeout(step, speed * (0.55 + Math.random() * 0.9)));
-    })();
-  }
-  function typingSteps(full, withTypo) {
-    var steps = [], i;
-    if (withTypo && full.length > 3) {
-      // Печатаем имя с «осечкой» в концовке, стираем её и дописываем верную.
-      // «Энек Оцеа»: печатается «Энек Отсоцеа» -> стирается «тсоцеа» -> дописывается «цеа».
-      var rightTail = 'цеа';               // правильная концовка
-      var wrongTail = 'тсоцеа';            // осечка, созвучная «Оцеа»
-      var head = full.slice(0, full.length - rightTail.length);   // «Энек О»
-      var typo = head + wrongTail;         // «Энек Отсоцеа»
-      for (i = 0; i < typo.length; i++) steps.push({ t: 'type', c: typo[i] });
-      steps.push({ t: 'pause', ms: 650 });
-      for (i = 0; i < wrongTail.length; i++) steps.push({ t: 'del' });
-      steps.push({ t: 'pause', ms: 350 });
-      for (i = 0; i < rightTail.length; i++) steps.push({ t: 'type', c: rightTail[i] });
-    } else {
-      for (i = 0; i < full.length; i++) steps.push({ t: 'type', c: full[i] });
-    }
-    return steps;
-  }
-  function runInkTyping() {
-    stopTyping();
-    var name = document.querySelector('.hero__name');
-    if (!name) return;
-    if (!name.getAttribute('data-type-full')) name.setAttribute('data-type-full', name.textContent.trim());
-    var full = name.getAttribute('data-type-full');
+  const name = document.querySelector('.hero__name');
+  if (name && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const full = name.textContent.trim();
+    const typo = full.replace(/цеа$/, 'тсоцеа');
+    name.setAttribute('aria-label', full);
+    name.setAttribute('data-typing', '');
     name.textContent = '';
-    typewriter(name, typingSteps(full, true), 55);
-  }
-
-  /* --- состояние ---------------------------------------------------------- */
-  function syncHud() {
-    Array.prototype.forEach.call(document.querySelectorAll('[data-style-btn]'), function (b) {
-      b.classList.toggle('is-active', b.getAttribute('data-style-btn') === root.getAttribute('data-style'));
-    });
-  }
-
-  /* --- тема: как у Ехидны (родитель → система) ----------------------------- */
-  /* Тема берётся из родительского документа (если доступен — same-origin),
-     иначе из системной. Ручная смена дебажной кнопкой отключает авто-режим. */
-  var themeManual = false;
-
-  function detectTheme() {
-    try {
-      var p = window.parent;
-      if (p && p !== window && p.document) {
-        var d = p.document.documentElement, b = p.document.body;
-        var sig = [
-          d.getAttribute('data-theme'), d.className, b && b.className,
-          d.getAttribute('data-color-mode'), d.getAttribute('data-theme-mode'),
-          d.getAttribute('data-bs-theme')
-        ].join(' ');
-        if (/(^|\s)(dark|night|тёмн|theme-dark|dark-mode|color-dark|dim)(\s|$)/i.test(sig)) return 'dark';
-        if (/(^|\s)(light|day|светл|theme-light|light-mode|color-light)(\s|$)/i.test(sig)) return 'light';
+    const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+    async function typeName() {
+      for (const c of typo) {
+        name.textContent += c;
+        await pause(30 + Math.random() * 50);
       }
-    } catch (e) {}
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
-    return 'light';
-  }
-
-  function applyTheme(t) {
-    if (t !== 'dark' && t !== 'light') return;
-    if (root.getAttribute('data-theme') === t) return;
-    root.setAttribute('data-theme', t);
-    syncHud();
-    scheduleHeight();
-  }
-
-  function setTheme(t, manual) {
-    if (manual) themeManual = true;
-    applyTheme(t);
-  }
-
-  function setStyle(s) {
-    if (STYLES.indexOf(s) < 0) return;
-    root.setAttribute('data-style', s);
-    try { localStorage.setItem(STYLE_KEY, s); } catch (e) {}
-    syncHud();
-    if (s === 'ink') runInkTyping(); else stopTyping();
-    scheduleHeight();
-  }
-
-  /* начальная тема: как у Ехидны */
-  var savedStyle = null;
-  try { savedStyle = localStorage.getItem(STYLE_KEY); } catch (e) {}
-  applyTheme(detectTheme());
-  if (savedStyle) setStyle(savedStyle);
-  syncHud();
-  if (root.getAttribute('data-style') === 'ink') runInkTyping();
-
-  /* следим за системной темой и (если доступен) родителем — опросом */
-  if (window.matchMedia) {
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    var mqCb = function () { if (!themeManual) applyTheme(detectTheme()); };
-    if (mq.addEventListener) mq.addEventListener('change', mqCb);
-    else if (mq.addListener) mq.addListener(mqCb);
-  }
-  setInterval(function () { if (!themeManual) applyTheme(detectTheme()); }, 1500);
-
-  /* --- HUD ---------------------------------------------------------------- */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-style-btn]'), function (b) {
-    b.addEventListener('click', function () { setStyle(b.getAttribute('data-style-btn')); });
-  });
-  var themeBtn = document.querySelector('[data-theme-toggle]');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
-    });
-  }
-
-  /* --- сообщения ---------------------------------------------------------- */
-  window.addEventListener('message', function (event) {
-    var d = event.data;
-    /* как у Ехидны: строка 'dark'/'light' либо {type:'theme', theme|value} */
-    if (typeof d === 'string') {
-      if (/dark|light/i.test(d)) applyTheme(/dark/i.test(d) ? 'dark' : 'light');
-      return;
-    }
-    if (!d || typeof d !== 'object') return;
-    if (d.type === 'theme') {
-      var v = (typeof d.theme === 'string') ? d.theme : d.value;
-      if (typeof v === 'string' && /dark|light/i.test(v)) applyTheme(/dark/i.test(v) ? 'dark' : 'light');
-      return;
-    }
-    /* протокол хоста */
-    if (d.source !== 'host') return;
-    if (d.type === 'style') setStyle(d.value);
-    if (d.type === 'init') { applyTheme(d.theme); if (d.style) setStyle(d.style); }
-  });
-
-  try { parent.postMessage({ source: 'anketa', type: 'ready' }, '*'); } catch (e) {}
-
-  window.addEventListener('load', scheduleHeight);
-  window.addEventListener('resize', scheduleHeight);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(scheduleHeight).catch(function () {});
-  }
-  if ('ResizeObserver' in window) {
-    var ro = new ResizeObserver(scheduleHeight);
-    if (document.body) ro.observe(document.body);
-  }
-  Array.prototype.forEach.call(document.images || [], function (img) {
-    if (img.complete) return;
-    img.addEventListener('load', scheduleHeight);
-    img.addEventListener('error', scheduleHeight);
-  });
-
-  /* буквица: первый абзац после заголовка раздела */
-  function markLeads() {
-    var body = document.querySelector('.anketa__body');
-    if (!body) return;
-    Array.prototype.forEach.call(body.querySelectorAll('h2'), function (h) {
-      var el = h.nextElementSibling;
-      while (el) {
-        if (el.tagName === 'P') { el.classList.add('is-lead'); break; }
-        if (el.classList && el.classList.contains('split')) {
-          var p = el.querySelector('.split__text p');
-          if (p) p.classList.add('is-lead');
-          break;
+      if (typo !== full) {
+        await pause(650);
+        for (let i = 0; i < 'тсоцеа'.length; i++) {
+          name.textContent = name.textContent.slice(0, -1);
+          await pause(55);
         }
-        if (el.tagName === 'H2') break;
-        el = el.nextElementSibling;
+        await pause(350);
+        for (const c of 'цеа') {
+          name.textContent += c;
+          await pause(55);
+        }
       }
-    });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', markLeads);
-  } else {
-    markLeads();
+      name.removeAttribute('data-typing');
+    }
+    typeName();
   }
 
-  /* Плавный скролл по навигации (якоря) */
-  Array.prototype.forEach.call(document.querySelectorAll('.toc a'), function (a) {
-    a.addEventListener('click', function (e) {
-      var href = a.getAttribute('href') || '';
-      if (href.charAt(0) !== '#') return;
-      var target = document.getElementById(href.slice(1));
-      if (!target) return;
-      e.preventDefault();
-      try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      catch (err) { target.scrollIntoView(); }
-    });
-  });
-
-  scheduleHeight();
-})();
-
-/* ==========================================================================
-   Режим чтения (data-read): accordion. Каркас — dossier.
-   ========================================================================== */
-(function () {
-  'use strict';
-  var root = document.documentElement;
-  var mode = root.getAttribute('data-read');
-  if (mode !== 'accordion') return;
-
-  function ping() { window.dispatchEvent(new Event('resize')); }
-  function panels() {
-    return Array.prototype.slice.call(document.querySelectorAll('.anketa__body .panel'));
+  if (embedded) {
+    window.addEventListener('load', scheduleHeight);
+    window.addEventListener('resize', scheduleHeight);
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleHeight).observe(page);
+    document.addEventListener('load', scheduleHeight, true);
+    scheduleHeight();
   }
-
-  /* --- Аккордеон --- */
-  function setupAccordion() {
-    panels().forEach(function (panel) {
-      var h2 = panel.querySelector('h2');
-      if (!h2) return;
-      var body = document.createElement('div');
-      body.className = 'panel__body';
-      var clip = document.createElement('div');
-      clip.className = 'panel__clip';
-      Array.prototype.slice.call(panel.children).forEach(function (n) {
-        if (n !== h2) clip.appendChild(n);
-      });
-      body.appendChild(clip);
-      panel.appendChild(body);
-
-      h2.setAttribute('role', 'button');
-      h2.setAttribute('tabindex', '0');
-      h2.setAttribute('aria-expanded', 'false');
-
-      function toggle() {
-        var open = panel.classList.toggle('is-open');
-        h2.setAttribute('aria-expanded', open ? 'true' : 'false');
-        ping();
-      }
-      h2.addEventListener('click', toggle);
-      h2.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-      });
-    });
-  }
-
-  setupAccordion();
 })();

@@ -1,30 +1,10 @@
-{{- /* art — картинка слота во всех стилях (нужная показывается через CSS).
-     Принимает словарь: slot, alt, loading, sizes.
-     Карта встроена в шаблон, чтобы не зависеть от data-файла. */ -}}
-{{- $slot := .slot -}}
-{{- if not $slot }}{{ errorf "art: не задан слот" }}{{ end -}}
+{{- /* Чёрно-белые иллюстрации «Туши». */ -}}
 {{- $art := dict
-  "hero"     (dict
-      "ink"      "art-black-and-white-incircle-upscale.jpg"
-      "zamorie"  "art-colored-incircle.jpg")
-  "portrait" (dict
-      "ink"      "art-black-and-white-bench.jpg"
-      "zamorie"  "color-art-lookdown.jpg")
-  "mood"     (dict
-      "ink"      "manga-shy.jpg"
-      "zamorie"  "color-papirus-sphere.jpg")
-  "story"    (dict
-      "ink"      "manga-aurua.jpg"
-      "zamorie"  "color-art-roundsitting.jpg")
+  "hero"     "art-black-and-white-incircle-upscale.jpg"
+  "portrait" "art-black-and-white-bench.jpg"
+  "mood"     "manga-shy.jpg"
+  "story"    "manga-aurua.jpg"
 -}}
-{{- $map := index $art $slot -}}
-{{- if not $map }}{{ errorf "art: неизвестный слот %q" $slot }}{{ end -}}
-{{- $alt := .alt | default "" -}}
-{{- $loading := .loading | default "lazy" -}}
-{{- $sizes := .sizes | default "min(760px, 92vw)" -}}
-{{- range $style := slice "zamorie" "ink" -}}
-  {{- $file := index $map $style -}}
-  {{- if $file -}}
-    {{- partial "image.html" (dict "src" $file "alt" $alt "loading" $loading "sizes" $sizes "class" (printf "art art--%s" $style)) -}}
-  {{- end -}}
-{{- end -}}
+{{- $file := index $art .slot -}}
+{{- if not $file }}{{ errorf "art: неизвестный слот %q" .slot }}{{ end -}}
+{{- partial "image.html" (dict "src" $file "alt" .alt "loading" (.loading | default "lazy") "sizes" .sizes "class" "art") -}}
