@@ -2,11 +2,15 @@
 title: "Энек Оцеа"
 name: "Энек Оцеа"
 heroAlt: "Энек Оцеа"
-quote: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
+quote: "Ангелы, которых изгоняют из рая, становятся демонами. Не так ли?"
 
 stats:
+  - label: Родной город
+    value: Хиллсгард
+  - label: Клан
+    value: Сильванхарт
   - label: Возраст
-    value: 30 лет
+    value: 20 лет
   - label: Раса
     value: Полуэльф
   - label: Рост
@@ -14,55 +18,46 @@ stats:
   - label: Вес
     value: 74 кг
 
-nav:
-  - title: Внешность
-    href: "#внешность"
-  - title: Характер
-    href: "#характер"
-  - title: Биография
-    href: "#биография"
-  - title: Снаряжение
-    href: "#снаряжение"
-
-gear:
-  - name: Медальон
-    img: medallion.jpg
-    desc: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
-  - name: Клинок
-    img: ""
-    desc: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 ---
-
-## Внешность
-
-{{% split slot="portrait" side="left" %}}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
-{{% /split %}}
-
-{{< divider >}}
 
 ## Характер
 
 {{% split slot="mood" side="right" %}}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
+Церковь учит отрицать зло в пользу добродетели, следуя воли Богов Пантеона. По мнению Энека, он не отступил от этой философии. Просто переопределил исходную терминологию. Боги отвернулись от мира, и их воля на него уже давно не распространяется. А для того, чтобы считать то, что ты делаешь "добром", даже ментальных усилий прилагать не нужно. Да и как он, изрядно повидавший мир за целые долгие двадцать лет жизни, может ошибаться в своих суждениях?
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Энек абсолютно уверен, что знает лучше. Причём не важно, что именно --- ему кажется, что он разбирается в любом вопросе. Он готов упрямо доказывать свою точку зрения хоть самим апостолам, невзирая на последствия. Ему очень даже повезло, что такой возможности не подвернулось. Тем не менее, несмотря на неплохое образование, он не всегда оказывается прав и не всегда ему удаётся выиграть в споре. В таком случае Энек меняет свою позицию без особых проблем, и вновь готов её отстаивать, будто бы всю жизнь именно этой позиции и придерживался. Из-за той же самоуверенности Энек очень азартен. Он мастер в совершенно любой игре, а если проигрывает, то либо против жуликов, либо игра основана лишь на удаче. Но и с удачей он готов поспорить, ведь она не больше, чем воля Сильфана.
+
+Привитое в юношестве на службе паладином чувство "братства", как сталь закалённое в отряде наёмников, даёт Энеку понимание важности отношений в жизни. Он никогда не предаст доверие своего товарища и готов довериться тем, в ком уверен сам. Потому он довольно избирателен в своих друзьях. Говорит он обычно прямо и честно --- даже если эта правда неудобная или неприятная. Но, обученный с детства этикету, он может завернуть эту правду так, что до собеседника смысл сказанного дойдёт лишь через пару дней.
+
+Полученное в детстве качественное образование, подкреплённое врождённым любопытством, играет важную роль в жизни Энека. Его интерес к магии не угас, даже несмотря на его несогласие с Церковью. Он был одним из немногих паладинов, использующих магию --- хотя во время службы её изучение было более чем затруднительно. Впрочем, магия не единственное, чем интересуется Энек. Любое знание он ценит, любое приключение --- возможность. Он готов участвовать в опасных авантюрах и даже сам порой их затевает, будто испытывает судьбу, проверяет, насколько упруги её рамки. Риск --- его второе --- нет, третье, ведь от имени Сильванхарта он отказался --- имя.
 {{% /split %}}
-
 {{< divider >}}
 
 ## Биография
 
 {{% split slot="story" side="right" %}}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
+Сын одной из побочных линий серебряной ветви клана Сильванхарт рос, не зная проблем. Отец любил его всей душой, проводил с ним много времени, обучал наукам и манерам. Мачеха... Относилась к нему сносно. Он рано пошёл в школу, рос активным, радостным и беззаботным ребёнком. Любил своих братьев и сестёр --- среди них он был старшим и чувствовал за них ответственность. Хотя порой завидовал, что к ним его мачеха гораздо теплее. Но Энек не позволял этим мыслям забивать свою голову.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Хотя в серебряной ветви изучение магии --- удел женской половины, в то время как мальчикам в основном остаётся довольствоваться развитием в фехтовании --- в котором Энек демонстрировал некоторые успехи --- молодому Сильванхарту всегда было очень любопытно изучать мир на фундаментальном, надфизическом уровне. Магия пронизывает сами волокна реальности, и возможности, что открывает продвинутая магия, Энека завораживали. Тайком он вместе с сёстрами пробирался в семейную библиотеку, чтобы ночью со свечой изучать старинные фолианты, пока дворецкий не поймает и не отправит всех в кровать.
+
+Поэтому, когда пришло время, как другим мальчикам семьи Сильванхарт, стать подмастерьем для изучения ремесла, Энек убедил отца отдать его послушником в церковь Пантеона Основ, где он смог бы продолжать изучать магию. Отец, конечно, не противился его желанию. Мачеха просто была рада, что Энек реже будет попадаться ей на глаза в поместье. Энек переступил порог храма Ундины как паладин в тринадцать лет.
+
+Жизнь при храме не была похожа на жизнь в поместье, где за Энека всю работу по дому выполняли слуги. Чтобы стать полноценным паладином, Энек проходил обучение --- и оно разительно отличалось от щадящих тренировок наставников по фехтованию или чтения простых книг о магии. Несмотря на то, что Энек обладал естественным талантом, ему приходилось прикладывать настоящие усилия. Он жил в маленькой келье вместе с двумя другими мальчиками, он убирал за собой и даже порой его заставляли мыть посуду! В отличие от соседей по комнате, впрочем, Энек всегда ходил в новой одежде --- всё необходимое из дома ему присылал отец.
+
+Спустя год с базовым обучением было покончено и после принятия Священного обета Энек стал полноправным паладином, готовым к защите нуждающихся и борьбе со злом. Благородная, по-настоящему доблестная задача, достойная юношеской мечты, захлестнувшей его с головой. Разбилась в прах о крутой берег суровой реальности. Энек столкнулся с выжженными деревнями, горами смердящих трупов, убитыми детьми с вырезанными глазами. Он увидел, что мир вдали от богатства больших городов довольно жесток. Долгие походы под командованием строгого командира, тяжёлые условия службы по сути приукрашенного солдата не делали ничего, чтобы поддерживать его дух. Для Энека это было слишком.
 {{% /split %}}
 
-{{< divider >}}
+{{< figure slot="gaze" align="full" shape="rect" alt="Взгляд Энека" >}}
 
-## Снаряжение
+Если сами боги так жестоки к простым людям, то почему он, простой человек, должен кому-то помогать? Энек стал высказывать эти мысли. Сначала тихо, у костра на привале только близким друзьям --- которые тут же затыкали его. Потом смелее. Услышавший его командир не раз назначал ему епитимьи. Вернувшись в храм Ундины в Хиллсгарде, высказал что думал серафиму, чуть ли не проклиная богов. От страшного наказания его уберегло лишь влиятельное имя его клана. Но, фактически нарушивший Священный обет, Энек был отлучён от Пантеона Основ.
 
-{{< gear >}}
+{{% split slot="nohat" side="left" alt="Энек без головного убора" %}}
+
+Энек вернулся жить в родное поместье. От гнева мачехи, расстроенной тем, что он запятнал репутацию их семьи, его уберегал лишь отец. Но здоровье отца ухудшалось, и не прошло много времени, прежде чем он скончался. Не успев пережить это горе, на Энека опустился очередной удар судьбы --- раз защищать его от мачехи стало некому, та без труда выставила его на улицу. Несколько месяцев он прожил, снимая просторную комнату в таверне, но, не привыкший в чём-то себе отказывать, быстро потратил все накопления. Уверенный в своём интеллектуальном превосходстве, он попытался выиграть немного золота в азартных играх. Что уж и говорить, после этой авантюры он остался совсем без гроша. Волей судьбы последние монеты он проиграл главарю отряда головорезов. После рассказа Энека о его судьбе за кружкой эля тот предложил ему место в отряде. Энек согласился. Он отринул свой клан Сильванхарт, и, взяв себе новое имя, присоединился к отряду.
+
+Жизнь "наёмного меча" для Энека оказалась знакомой. Он так же странствовал от деревни к деревне, только теперь вместо монстров и еретиков сражался с любыми неугодными его заказчику существами. Жизнь головореза сопряжена с вечной опасностью, и спустя несколько лет, в горах вблизи Верховья, весь их отряд разбили великаны. Энек единственный выжил.
+{{% /split %}}
+
+{{< figure slot="shore" align="center" width="400px" shape="rect" alt="Энек с бутылкой на берегу" >}}
+
+В таверне "Снорукав" в Верховье он услышал о Гильдии Квестпоста. Потерянный, не знающий, куда себя приложить, он отправился туда.

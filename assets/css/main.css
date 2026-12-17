@@ -277,6 +277,8 @@ html[data-theme='dark'] .page img:hover { opacity: 1; }
 .fig { margin: clamp(1.2rem, 3.5vw, 2rem) 0; }
 .fig--center { width: var(--fig-w, min(100%, 520px)); margin-inline: auto; }
 .fig--full { width: 100%; }
+.fig--rect .fig__inner { clip-path: none; padding: 2px; }
+.fig--rect .fig__inner img { clip-path: none; }
 .fig--left, .fig--right {
   width: var(--fig-w, 300px);
   max-width: 46%;
@@ -317,6 +319,8 @@ html[data-theme='dark'] .page img:hover { opacity: 1; }
 
 /* --- Адаптив -------------------------------------------------------------- */
 @media (max-width: 620px) {
+  .panel:nth-of-type(even)::before,
+  .panel:nth-of-type(even)::after { transform: rotate(.1deg); }
   .split__art,
   .split--right .split__art { float: none; width: min(320px, 72%); margin: 0 auto 1rem; }
   .fig--left, .fig--right { float: none; width: 100%; max-width: 100%; margin: 1.4rem 0; }
